@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Un vero uomo — интерактивное упражнение · Italiano passo passo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--bordo:#7A1E2B;--ink:#2E2224;--grey:#7a6a66;--line:#eadfd6;--ok:#2f7d4f;--bad:#b3261e;--soft:#fbf7f3;--gold:#b08430}
+  *{box-sizing:border-box}
+  body{margin:0;background:#fff;color:var(--ink);font:17px/1.45 "Source Sans 3",system-ui,sans-serif}
+  .tri{position:fixed;left:0;top:0;bottom:0;width:8px;background:linear-gradient(#009246 0 33.3%,#f4f5f0 33.3% 66.6%,#ce2b37 66.6%)}
+  .flag{position:absolute;right:14px;top:12px;text-align:center;font:600 12px "Source Sans 3",sans-serif;color:var(--grey)}
+  .flag i{display:block;width:34px;height:22px;margin:0 auto 3px;border-radius:3px;background:linear-gradient(90deg,#009246 0 33.3%,#f4f5f0 33.3% 66.6%,#ce2b37 66.6%);box-shadow:0 0 0 1px #ddd}
+  main{max-width:640px;margin:0 auto;padding:22px 20px 60px 26px}
+  .brand{font:600 13px "Source Sans 3";letter-spacing:.08em;text-transform:uppercase;color:var(--bordo)}
+  h1{font:italic 700 40px/1.1 "Playfair Display",serif;color:var(--bordo);margin:6px 0 4px}
+  h2{font:italic 700 26px/1.2 "Playfair Display",serif;color:var(--bordo);margin:0 0 4px}
+  .sub{color:var(--grey);margin:0 0 12px}
+  .watch{display:inline-flex;align-items:center;gap:8px;font:700 15px "Source Sans 3";color:var(--bordo);text-decoration:none;border:2px solid var(--bordo);border-radius:999px;padding:6px 14px;margin-bottom:6px}
+  .watch[href="#"]{display:none}
+  .card{background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:18px;margin:16px 0}
+  .ico{display:inline-block;width:28px;height:28px;vertical-align:-6px;margin-right:6px}
+  .tr{color:var(--grey);font-size:15px}
+  .hint{display:none;background:#fff4e5;border:1px solid #f0c98a;border-radius:12px;padding:10px 12px;font-size:15px;margin:0 0 10px}
+  .note{font-size:15px;color:var(--grey);margin:8px 0 0}
+  /* motto */
+  .motto{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 4px;text-align:center}
+  .motto div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 6px}
+  .motto b{display:block;font:italic 700 20px "Playfair Display",serif;color:var(--bordo)}
+  .motto span{font-size:14px;color:var(--grey)}
+  /* vocabulary */
+  .voc{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
+  .w{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 10px;text-align:left;font:inherit;color:inherit}
+  .w b{font:italic 700 19px "Playfair Display",serif;color:var(--bordo);display:block;line-height:1.15}
+  .w span{font-size:14px;color:var(--grey)}
+  .w.es{border-left:4px solid var(--bordo)} .w.av{border-left:4px solid var(--gold)}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;font:600 13px "Source Sans 3";color:var(--grey);margin:4px 0 10px}
+  .legend i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:5px}
+  .spk{flex:0 0 30px;height:30px;border-radius:50%;border:1.5px solid var(--bordo);display:grid;place-items:center}
+  .spk svg{width:16px;height:16px}
+  .w.playing .spk{background:var(--bordo)} .w.playing .spk svg{stroke:#fff}
+  /* rule */
+  .formula{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center;font:700 18px "Source Sans 3";margin:8px 0}
+  .formula i{font-family:"Playfair Display",serif;color:var(--bordo)}
+  .pair{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+  .pair>div{flex:1 1 200px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+  .pair i{font-family:"Playfair Display",serif;font-weight:700;color:var(--bordo)}
+  .pair .h{font:700 15px "Source Sans 3";letter-spacing:.04em;text-transform:uppercase;color:var(--bordo);margin-bottom:4px}
+  table.pp{width:100%;border-collapse:collapse;margin-top:8px;background:#fff;border-radius:12px;overflow:hidden;font-size:16px}
+  table.pp td{padding:6px 10px;border-top:1px solid var(--line)}
+  table.pp tr:first-child td{border-top:0}
+  table.pp td:last-child{font:italic 700 18px "Playfair Display",serif;color:var(--bordo)}
+  /* questions */
+  .q{padding:12px 0;border-top:1px solid var(--line)}
+  .q:first-of-type{border-top:0}
+  .q .s{font:italic 700 21px "Playfair Display",serif;color:var(--ink);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .say{border:0;background:none;padding:0;cursor:pointer;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--bordo)}
+  .say svg{width:16px;height:16px}
+  .opts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+  .opts button{font:italic 700 18px "Playfair Display",serif;color:var(--bordo);background:#fff;border:2px solid var(--bordo);border-radius:999px;padding:7px 18px;cursor:pointer;min-height:44px}
+  .opts.sans button{font:600 17px "Source Sans 3"}
+  .opts button.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+  .opts button.bad{background:#fff;border-color:var(--bad);color:var(--bad);text-decoration:line-through}
+  .opts button:disabled{cursor:default}
+  .fb{font-size:15px;margin-top:6px;min-height:1em}
+  .fb.ok{color:var(--ok)} .fb.bad{color:var(--bad)}
+  .gap{display:inline-block;min-width:70px;border-bottom:2px solid var(--bordo);text-align:center;color:var(--bordo)}
+  .score{font:700 18px "Source Sans 3";color:var(--bordo);text-align:right;margin-top:8px}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+  .chips button{font:600 15px "Source Sans 3";background:#fff;border:1px solid var(--bordo);color:var(--bordo);border-radius:999px;padding:6px 12px;cursor:pointer}
+  textarea{width:100%;min-height:110px;border:1px solid var(--line);border-radius:12px;padding:12px;font:18px "Source Sans 3";resize:vertical}
+  .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+  .btn{font:700 16px "Source Sans 3";background:var(--bordo);color:#fff;border:0;border-radius:12px;padding:12px 18px;cursor:pointer;min-height:44px}
+  .done{display:none;margin-top:8px;color:var(--ok);font-weight:600}
+  .back{display:inline-block;font:600 15px "Source Sans 3";color:var(--bordo);text-decoration:none;margin-bottom:10px}
+  .cta{background:var(--bordo);color:#fff;border-radius:18px;padding:20px;margin:22px 0 0;text-align:center}
+  .cta h2{color:#fff;margin-bottom:6px}
+  .cta p{margin:0 0 14px;color:#f6e9e6}
+  .cta a{display:inline-block;background:#fff;color:var(--bordo);font:700 17px "Source Sans 3";text-decoration:none;border-radius:12px;padding:12px 20px;margin:4px}
+  .cta .contacts{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+  .cta .contacts a{flex:1 1 120px;margin:0}
+  .cta .more{display:block;margin-top:12px;color:#fff;font:600 15px "Source Sans 3";text-decoration:underline;text-underline-offset:3px;background:none;padding:0}
+  footer{margin-top:28px;text-align:center;color:var(--grey);font-size:15px}
+  footer b{font:italic 700 22px "Playfair Display",serif;color:var(--bordo);display:block}
+  @media (max-width:420px){h1{font-size:34px} main{padding:18px 14px 50px 22px} .voc{grid-template-columns:1fr 1fr} .w b{font-size:17px} .motto b{font-size:17px}}
+</style>
+</head>
+<body>
+<div class="tri"></div>
+<div class="flag"><i></i>Italiano A1</div>
+<main>
+  <a class="back" href="./">← Все упражнения</a>
+  <div class="brand">Italiano passo passo · интерактивное упражнение</div>
+  <h1>Un vero uomo</h1>
+  <p class="sub">Пришёл, увидел, победил — по-итальянски. Passato prossimo с essere и avere на сцене из фильма «Il bisbetico domato» (1980)</p>
+  <!-- ССЫЛКА НА РИЛС: вставьте адрес поста вместо # — кнопка появится сама -->
+  <a class="watch" href="#" target="_blank" rel="noopener">▶ Смотреть рилс</a>
+
+  <section class="card">
+    <h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#2E2224" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2"/><path d="M8 7h7M8 11h5"/></svg>Veni, vidi, vici</h2>
+    <p>Знаменитую фразу Цезаря итальянцы говорят двумя способами:</p>
+    <div class="pair">
+      <div><div class="h">книжно</div><i>Venni, vidi, vinsi.</i><br><span class="tr">passato remoto — в книгах и истории</span></div>
+      <div><div class="h">в разговоре</div><i>Sono venuto, ho visto, ho vinto.</i><br><span class="tr">passato prossimo — так говорят каждый день</span></div>
+    </div>
+    <div class="motto">
+      <div><b>sono venuto</b><span>пришёл</span></div>
+      <div><b>ho visto</b><span>увидел</span></div>
+      <div><b>ho vinto</b><span>победил</span></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#2E2224" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>Правило</h2>
+    <div class="formula"><i>avere</i> или <i>essere</i> + participio passato</div>
+    <p>Почему <b>sono</b> venuto, но <b>ho</b> visto?</p>
+    <div class="pair">
+      <div><div class="h">avere</div>большинство глаголов:<br><i>ho visto, ho vinto,<br>ha portato il letto</i></div>
+      <div><div class="h">essere</div>движение и изменение состояния:<br><i>sono venuto, è arrivata,<br>è sceso dal trattore</i></div>
+    </div>
+    <p style="margin-bottom:0"><b>С essere причастие согласуется</b>, как прилагательное:</p>
+    <div class="pair">
+      <div><i>Lui è venuto.</i><br><i>Lei è venuta.</i><br><span class="tr">он пришёл / она пришла</span></div>
+      <div><i>Loro sono venuti.</i><br><i>Loro sono venute.</i><br><span class="tr">они (м.) / они (ж.)</span></div>
+    </div>
+    <p class="note">С avere окончание не меняется: <i>Lui ha visto, lei ha visto.</i></p>
+    <p style="margin:14px 0 0">Как образуется причастие:</p>
+    <table class="pp">
+      <tr><td>-are → <b>-ato</b></td><td>portare → portato</td></tr>
+      <tr><td>-ere → <b>-uto</b></td><td>credere → creduto</td></tr>
+      <tr><td>-ire → <b>-ito</b></td><td>salire → salito</td></tr>
+    </table>
+    <p class="note">Но многие глаголы на -ere — неправильные: <i>vedere → visto, vincere → vinto, scendere → sceso, prendere → preso, fare → fatto, venire → venuto</i>.</p>
+  </section>
+
+  <section class="card">
+    <h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#2E2224" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Запомните</h2>
+    <div class="legend"><span><i style="background:#7A1E2B"></i>essere</span><span><i style="background:#b08430"></i>avere</span></div>
+    <div class="voc">
+      <div class="w es"><div><b>sono venuto</b><span>venire — прийти</span></div></div>
+      <div class="w av"><div><b>ho visto</b><span>vedere — увидеть</span></div></div>
+      <div class="w av"><div><b>ho vinto</b><span>vincere — победить</span></div></div>
+      <div class="w av"><div><b>ho portato</b><span>portare — отвезти, принести</span></div></div>
+      <div class="w es"><div><b>sono sceso</b><span>scendere — спуститься, слезть</span></div></div>
+      <div class="w es"><div><b>sono arrivata</b><span>arrivare — приехать (она)</span></div></div>
+      <div class="w av"><div><b>ho preso</b><span>prendere — взять</span></div></div>
+      <div class="w av"><div><b>ho fatto</b><span>fare — сделать</span></div></div>
+    </div>
+  </section>
+
+  <section class="card" id="ex1">
+    <h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#2E2224" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>1. Essere или avere?</h2>
+    <p class="tr">Расскажем сцену в прошедшем времени.</p>
+    <div class="q" data-a="0"><div class="s">Elia <span class="gap">…</span> venuto da Lisa.</div><div class="opts"><button>è</button><button>ha</button><button>sono</button><button>hanno</button></div><div class="fb"></div></div>
+    <div class="q" data-a="1"><div class="s">Elia <span class="gap">…</span> visto Lisa con il cannocchiale.</div><div class="opts"><button>è</button><button>ha</button><button>sono</button><button>hanno</button></div><div class="fb"></div></div>
+    <div class="q" data-a="1"><div class="s">Elia <span class="gap">…</span> portato il letto in piazza.</div><div class="opts"><button>è</button><button>ha</button><button>sono</button><button>hanno</button></div><div class="fb"></div></div>
+    <div class="q" data-a="0"><div class="s">Lisa <span class="gap">…</span> arrivata in piazza a letto!</div><div class="opts"><button>è</button><button>ha</button><button>sono</button><button>hanno</button></div><div class="fb"></div></div>
+    <div class="q" data-a="2"><div class="s">Tutti <span class="gap">…</span> usciti di casa.</div><div class="opts"><button>è</button><button>ha</button><button>sono</button><button>hanno</button></div><div class="fb"></div></div>
+    <div class="q" data-a="3"><div class="s">Le donne <span class="gap">…</span> visto tutto.</div><div class="opts"><button>è</button><button>ha</button><button>sono</button><button>hanno</button></div><div class="fb"></div></div>
+    <div class="q" data-a="1"><div class="s">Alla fine Elia <span class="gap">…</span> vinto.</div><div class="opts"><button>è</button><button>ha</button><button>sono</button><button>hanno</button></div><div class="fb"></div></div>
+    <div class="score"></div>
+  </section>
+
+  <section class="card" id="ex2">
+    <h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#2E2224" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="m13 7 4 4"/></svg>2. Какое причастие?</h2>
+    <p class="tr">Осторожно: здесь много неправильных глаголов.</p>
+    <div class="q" data-a="0"><div class="s">Sono <span class="gap">…</span></div><div class="tr">venire</div><div class="opts"><button>venuto</button><button>venito</button></div><div class="fb"></div></div>
+    <div class="q" data-a="1"><div class="s">Ho <span class="gap">…</span></div><div class="tr">vedere</div><div class="opts"><button>vedito</button><button>visto</button></div><div class="fb"></div></div>
+    <div class="q" data-a="1"><div class="s">Ho <span class="gap">…</span></div><div class="tr">vincere</div><div class="opts"><button>vinciuto</button><button>vinto</button></div><div class="fb"></div></div>
+    <div class="q" data-a="1"><div class="s">Elia è <span class="gap">…</span> dal trattore.</div><div class="tr">scendere</div><div class="opts"><button>scenduto</button><button>sceso</button></div><div class="fb"></div></div>
+    <div class="q" data-a="0"><div class="s">Elia ha <span class="gap">…</span> il trattore.</div><div class="tr">prendere</div><div class="opts"><button>preso</button><button>prenduto</button></div><div class="fb"></div></div>
+    <div class="q" data-a="0"><div class="s">Che cosa hai <span class="gap">…</span>?!</div><div class="tr">fare</div><div class="opts"><button>fatto</button><button>faciuto</button></div><div class="fb"></div></div>
+    <div class="score"></div>
+  </section>
+
+  <section class="card" id="ex3">
+    <h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#2E2224" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M3 20c0-3 2.2-5 5-5s5 2 5 5M11 20c0-3 2.2-5 5-5s5 2 5 5"/></svg>3. Una vera donna</h2>
+    <p class="tr">А если «пришла, увидела, победила» она? Выберите форму.</p>
+    <div class="q" data-a="1"><div class="s">Sono <span class="gap">…</span>, ho visto, ho vinto!</div><div class="tr">говорит женщина</div><div class="opts"><button>venuto</button><button>venuta</button></div><div class="fb"></div></div>
+    <div class="q" data-a="1"><div class="s">Lisa è <span class="gap">…</span> in piazza.</div><div class="opts"><button>arrivato</button><button>arrivata</button></div><div class="fb"></div></div>
+    <div class="q" data-a="0"><div class="s">Lisa ha <span class="gap">…</span> Elia.</div><div class="tr">ловушка: какой тут вспомогательный глагол?</div><div class="opts"><button>visto</button><button>vista</button></div><div class="fb"></div></div>
+    <div class="q" data-a="0"><div class="s">Elia e Lisa sono <span class="gap">…</span> in piazza.</div><div class="tr">он + она</div><div class="opts"><button>arrivati</button><button>arrivate</button></div><div class="fb"></div></div>
+    <div class="q" data-a="1"><div class="s">Le donne sono <span class="gap">…</span> a vedere.</div><div class="opts"><button>venuti</button><button>venute</button></div><div class="fb"></div></div>
+    <div class="score"></div>
+  </section>
+
+  <section class="card" id="ex4">
+    <h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#2E2224" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v10H9l-5 4z"/></svg>4. Что она кричит?</h2>
+    <p class="tr">Фразы Орнеллы Мути из сцены. Выберите перевод.</p>
+    <div class="q" data-a="1"><div class="s">Fammi scendere!</div><div class="opts sans"><button>Помоги мне!</button><button>Дай мне слезть!</button></div><div class="fb"></div></div>
+    <div class="q" data-a="0"><div class="s">Ma dove mi porti?</div><div class="opts sans"><button>Куда ты меня везёшь?</button><button>Откуда ты меня взял?</button></div><div class="fb"></div></div>
+    <div class="q" data-a="1"><div class="s">Pallone gonfiato!</div><div class="opts sans"><button>Мыльный пузырь!</button><button>Надутый индюк!</button></div><div class="fb"></div></div>
+    <div class="q" data-a="0"><div class="s">Chi ti credi di essere?</div><div class="opts sans"><button>Да ты кем себя возомнил?</button><button>Кто тебе поверит?</button></div><div class="fb"></div></div>
+    <div class="score"></div>
+  </section>
+
+  <section class="card" id="ex5">
+    <h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#2E2224" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg>5. А вы?</h2>
+    <p>Ваш «пришёл, увидел, победил»: где вы были, что увидели, что у вас получилось? Напишите 2–3 фразы в passato prossimo.</p>
+    <div class="chips">
+      <button>Sono venuta in Italia,</button><button>Sono venuto in Italia,</button><button>ho visto il mare,</button><button>ho mangiato la pizza,</button><button>ho parlato italiano</button><button>e ho vinto!</button>
+    </div>
+    <textarea id="mine" placeholder="Sono venuta in Italia, ho visto…"></textarea>
+    <div class="row"><button class="btn" id="copy">Скопировать</button></div>
+    <div class="done" id="copied">Скопировано! Вставьте в комментарии под рилс — мы проверим ✍️</div>
+  </section>
+
+  <section class="cta">
+    <h2>Приходите к нам на занятия</h2>
+    <p>Напишите, чтобы узнать больше: расскажите о своём уровне и задачах — мы предложим, с чего начать.</p>
+    <div class="contacts">
+      <a href="https://wa.me/393446648085?text=Ciao%2C%20%D0%9D%D0%B0%D0%B4%D0%B5%D0%B6%D0%B4%D0%B0%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%20%D0%BE%20%D0%B7%D0%B0%D0%BD%D1%8F%D1%82%D0%B8%D1%8F%D1%85%20%D0%B8%D1%82%D0%B0%D0%BB%D1%8C%D1%8F%D0%BD%D1%81%D0%BA%D0%B8%D0%BC." target="_blank" rel="noopener">WhatsApp</a>
+      <a href="https://t.me/n_pavluchenko" target="_blank" rel="noopener">Telegram</a>
+      <a href="https://instagram.com/ip_italiano" target="_blank" rel="noopener">Instagram</a>
+    </div>
+    <a class="more" href="./">← Ещё упражнения</a>
+  </section>
+
+  <footer><b>Italiano passo passo</b>итальянский язык онлайн · @ip_italiano</footer>
+</main>
+<script>
+const HINT={
+  ex1:'Движение (venire, arrivare, uscire) — essere. Остальное — avere. Посмотрите и на подлежащее: один или много?',
+  ex2:'Это неправильный глагол — причастие нужно запомнить.',
+  ex3:'С essere причастие согласуется: -o / -a / -i / -e. С avere — не меняется.',
+  ex4:'Вспомните сцену и попробуйте ещё раз.'
+};
+document.querySelectorAll('.card .q').forEach(q=>{
+  const btns=[...q.querySelectorAll('.opts button')], fb=q.querySelector('.fb'), a=+q.dataset.a, gap=q.querySelector('.gap'), card=q.closest('.card');
+  btns.forEach((b,i)=>b.addEventListener('click',()=>{
+    if(q.dataset.done) return;
+    if(i===a){
+      b.classList.add('ok'); btns.forEach(x=>x.disabled=true); q.dataset.done=q.dataset.tries?'2':'1';
+      fb.className='fb ok'; fb.textContent='Giusto! 👍'; if(gap) gap.textContent=b.textContent;
+    }else{
+      b.classList.add('bad'); b.disabled=true; q.dataset.tries='1';
+      fb.className='fb bad'; fb.textContent=HINT[card.id]||'Попробуйте ещё раз.';
+    }
+    const qs=[...card.querySelectorAll('.q')];
+    if(qs.every(x=>x.dataset.done)){
+      const first=qs.filter(x=>x.dataset.done==='1').length;
+      card.querySelector('.score').textContent=`С первой попытки: ${first} из ${qs.length}`;
+    }
+  }));
+});
+const ta=document.getElementById('mine');
+document.querySelectorAll('.chips button').forEach(c=>c.addEventListener('click',()=>{
+  ta.value=(ta.value&&!/[\s]$/.test(ta.value)?ta.value+' ':ta.value)+c.textContent; ta.focus();
+}));
+document.getElementById('copy').addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(ta.value)}catch(e){ta.select();document.execCommand('copy')}
+  document.getElementById('copied').style.display='block';
+});
+</script>
+</body>
+</html>

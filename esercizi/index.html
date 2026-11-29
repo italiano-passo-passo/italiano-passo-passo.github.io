@@ -17,12 +17,10 @@
   .logo b{font:italic 700 24px "Playfair Display",serif;color:var(--bordo)}
   h1{font:italic 700 38px/1.1 "Playfair Display",serif;color:var(--bordo);margin:0 0 6px}
   .sub{color:var(--grey);margin:0 0 16px}
-  /* level tabs */
   .tabs{position:sticky;top:0;z-index:5;display:flex;gap:8px;background:#fff;padding:8px 0 10px;margin-bottom:4px}
   .tabs a{flex:1;text-align:center;text-decoration:none;font:italic 700 22px "Playfair Display",serif;color:var(--bordo);border:2px solid var(--bordo);border-radius:14px;padding:8px 0}
   .tabs a small{display:block;font:600 13px "Source Sans 3";font-style:normal;color:var(--grey)}
   .tabs a.on{background:var(--bordo);color:#fff} .tabs a.on small{color:#f3dcd8}
-  /* level block */
   .level{margin-top:22px;scroll-margin-top:84px}
   .lh{display:flex;align-items:center;gap:12px;margin-bottom:10px}
   .badge{flex:0 0 auto;display:flex;align-items:center;gap:8px;background:var(--bordo);color:#fff;border-radius:12px;padding:6px 12px;font:italic 700 24px "Playfair Display",serif}
@@ -43,7 +41,6 @@
   .m a.reel{position:relative;z-index:2;font:700 13px "Source Sans 3";color:#fff;background:#2E2224;border-radius:999px;padding:2px 10px;text-decoration:none}
   .m a.reel[href="#"]{display:none}
   .go{color:var(--bordo);font:700 24px "Source Sans 3"}
-  .soon{border:1px dashed var(--line);border-radius:18px;padding:14px 16px;color:var(--grey);font-size:15px;text-align:center}
   .cta{background:var(--bordo);color:#fff;border-radius:18px;padding:20px;margin:30px 0 0;text-align:center}
   .cta h2{font:italic 700 26px "Playfair Display",serif;margin:0 0 6px}
   .cta p{margin:0 0 14px;color:#f6e9e6}
@@ -74,12 +71,22 @@
            href у <a class="main"> — файл упражнения; href у <a class="reel"> — ссылка на рилс/пост (если "#", кнопка скрыта).
            У старого упражнения уберите метку «новое». -->
       <div class="ex">
+        <a class="main" href="un-vero-uomo.html" aria-label="Un vero uomo"></a>
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2E2224" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18h16M5 18l1-9 4 4 2-6 2 6 4-4 1 9"/></svg></div>
+        <div class="body">
+          <div class="t">Un vero uomo</div>
+          <div class="d">Пришёл, увидел, победил: sono venuto, ho visto, ho vinto. Passato prossimo — essere или avere?</div>
+          <div class="m"><span class="new">новое</span><span>🎬 Celentano</span><a class="reel" href="#" target="_blank" rel="noopener">▶ рилс</a></div>
+        </div>
+        <div class="go">›</div>
+      </div>
+      <div class="ex">
         <a class="main" href="parolacce.html" aria-label="Parolacce con stile"></a>
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2E2224" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v10H9l-5 4z"/><path d="M9 9l2 2M11 9l-2 2M14 9h2"/></svg></div>
         <div class="body">
           <div class="t">Parolacce con stile</div>
           <div class="d">Учимся ругаться по-итальянски у лучших. Un, uno, una или un'?</div>
-          <div class="m"><span class="new">новое</span><span>🎬 Celentano</span><a class="reel" href="https://www.instagram.com/p/DgPJANkyBVX/" target="_blank" rel="noopener">▶ рилс</a></div>
+          <div class="m"><span>🎬 Celentano</span><a class="reel" href="https://www.instagram.com/p/DgPJANkyBVX/" target="_blank" rel="noopener">▶ рилс</a></div>
         </div>
         <div class="go">›</div>
       </div>
@@ -147,7 +154,6 @@
   <footer>итальянский язык онлайн · @ip_italiano</footer>
 </main>
 <script>
-/* подсветка активного уровня при прокрутке */
 const tabs=[...document.querySelectorAll('.tabs a')], secs=tabs.map(t=>document.querySelector(t.getAttribute('href')));
 addEventListener('scroll',()=>{let k=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<120)k=i});tabs.forEach((t,i)=>t.classList.toggle('on',i===k))},{passive:true});
 </script>
