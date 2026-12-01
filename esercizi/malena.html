@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Malèna: Ricordati di me — упражнение · Italiano passo passo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--bordo:#7A1E2B;--ink:#2E2224;--grey:#7a6a66;--line:#eadfd6;--ok:#2f7d4f;--bad:#b3261e;--soft:#fbf7f3;--gold:#C9A04A}
+  *{box-sizing:border-box}
+  body{margin:0;background:#fff;color:var(--ink);font:17px/1.45 "Source Sans 3",system-ui,sans-serif}
+  .tri{position:fixed;left:0;top:0;bottom:0;width:8px;background:linear-gradient(#009246 0 33.3%,#f4f5f0 33.3% 66.6%,#ce2b37 66.6%)}
+  .flag{position:absolute;right:14px;top:12px;text-align:center;font:600 12px "Source Sans 3",sans-serif;color:var(--grey)}
+  .flag i{display:block;width:34px;height:22px;margin:0 auto 3px;border-radius:3px;background:linear-gradient(90deg,#009246 0 33.3%,#f4f5f0 33.3% 66.6%,#ce2b37 66.6%);box-shadow:0 0 0 1px #ddd}
+  main{max-width:640px;margin:0 auto;padding:22px 20px 60px 26px}
+  .brand{font:600 13px "Source Sans 3";letter-spacing:.08em;text-transform:uppercase;color:var(--bordo)}
+  h1{font:italic 700 40px/1.1 "Playfair Display",serif;color:var(--bordo);margin:6px 0 4px}
+  h2{font:italic 700 26px/1.2 "Playfair Display",serif;color:var(--bordo);margin:0 0 4px}
+  .sub{color:var(--grey);margin:0 0 18px}
+  .card{background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:18px;margin:16px 0}
+  .ico{display:inline-block;width:28px;height:28px;vertical-align:-6px;margin-right:6px}
+  .tr{color:var(--grey);font-size:15px}
+  b.di,.di{color:var(--bordo)}
+
+  /* --- интерактивная схема --- */
+  .hub{text-align:center;margin:6px 0 12px}
+  .hub span{display:inline-grid;place-items:center;width:92px;height:92px;border-radius:50%;background:var(--bordo);color:#fff;font:italic 700 44px "Playfair Display",serif;box-shadow:0 0 0 6px #f3e3df}
+  .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+  .tile{position:relative;background:#fff;border:2px solid var(--line);border-radius:16px;padding:12px 12px 12px 12px;cursor:pointer;text-align:left;font:inherit;color:inherit;min-height:96px;transition:border-color .2s,box-shadow .2s}
+  .tile:hover{border-color:var(--bordo)}
+  .tile .top{display:flex;align-items:center;gap:8px}
+  .tile svg{flex:0 0 30px;width:30px;height:30px}
+  .tile .q{font:italic 700 22px "Playfair Display",serif;color:var(--bordo)}
+  .tile .hint{font-size:14px;color:var(--grey);margin-top:4px}
+  .tile .ex{display:none;margin-top:8px;border-top:1px dashed var(--line);padding-top:8px}
+  .tile .ex i{font:italic 700 19px "Playfair Display",serif;display:block;color:var(--ink)}
+  .tile .ex small{display:block;color:var(--grey);font-size:14px;margin-top:2px}
+  .tile .ex .note{color:var(--bordo);font-size:14px;margin-top:6px}
+  .tile.open{border-color:var(--bordo);box-shadow:0 4px 14px rgba(122,30,43,.10)}
+  .tile.open .ex{display:block}
+  .tile.open .hint{display:none}
+  .tap{text-align:center;font-size:14px;color:var(--grey);margin:8px 0 0}
+
+  /* таблица слитных */
+  .art{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:10px}
+  .art>div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 10px;text-align:center}
+  @media (max-width:420px){.art{grid-template-columns:1fr 1fr 1fr}.art>div{padding:6px 4px}.art .r{font-size:20px}.art .e{font-size:13px}}
+  .art .f{font:600 15px "Source Sans 3";color:var(--grey)}
+  .art .r{font:italic 700 22px "Playfair Display",serif;color:var(--bordo)}
+  .art .e{font-size:14px;color:var(--ink)}
+  .rule{background:#fff;border-left:4px solid var(--bordo);border-radius:0 12px 12px 0;padding:10px 12px;margin:10px 0 0}
+
+  /* упражнения (как в шаблоне) */
+  .qq{padding:12px 0;border-top:1px solid var(--line)}
+  .qq:first-of-type{border-top:0}
+  .qq .s{font:italic 700 21px "Playfair Display",serif;color:var(--ink)}
+  .opts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+  .opts button{font:700 16px "Source Sans 3";color:var(--bordo);background:#fff;border:2px solid var(--bordo);border-radius:999px;padding:7px 14px;cursor:pointer;min-height:44px}
+  #ex2 .opts button{font:italic 700 18px "Playfair Display",serif;padding:7px 18px}
+  .opts button.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+  .opts button.bad{background:#fff;border-color:var(--bad);color:var(--bad);text-decoration:line-through}
+  .opts button:disabled{cursor:default}
+  .fb{font-size:15px;margin-top:6px;min-height:1em}
+  .fb.ok{color:var(--ok)} .fb.bad{color:var(--bad)}
+  .gap{display:inline-block;min-width:70px;border-bottom:2px solid var(--bordo);text-align:center;color:var(--bordo)}
+  .score{font:700 18px "Source Sans 3";color:var(--bordo);text-align:right;margin-top:8px}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+  .chips button{font:600 15px "Source Sans 3";background:#fff;border:1px solid var(--bordo);color:var(--bordo);border-radius:999px;padding:6px 12px;cursor:pointer}
+  textarea{width:100%;min-height:110px;border:1px solid var(--line);border-radius:12px;padding:12px;font:18px "Source Sans 3";resize:vertical}
+  .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+  .btn{font:700 16px "Source Sans 3";background:var(--bordo);color:#fff;border:0;border-radius:12px;padding:12px 18px;cursor:pointer;min-height:44px}
+  .done{display:none;margin-top:8px;color:var(--ok);font-weight:600}
+  .back{display:inline-block;font:600 15px "Source Sans 3";color:var(--bordo);text-decoration:none;margin-bottom:10px}
+  .next{display:flex;align-items:center;gap:10px;background:#fff;border:2px dashed var(--bordo);border-radius:16px;padding:12px 14px;margin:16px 0 0;color:var(--bordo)}
+  .next b{font:italic 700 22px "Playfair Display",serif}
+  .cta{background:var(--bordo);color:#fff;border-radius:18px;padding:20px;margin:22px 0 0;text-align:center}
+  .cta h2{color:#fff;margin-bottom:6px}
+  .cta p{margin:0 0 14px;color:#f6e9e6}
+  .cta a{display:inline-block;background:#fff;color:var(--bordo);font:700 17px "Source Sans 3";text-decoration:none;border-radius:12px;padding:12px 20px;margin:4px}
+  .cta .contacts{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+  .cta .contacts a{flex:1 1 120px;margin:0}
+  .cta .more{display:block;margin-top:12px;color:#fff;font:600 15px "Source Sans 3";text-decoration:underline;text-underline-offset:3px;background:none;padding:0}
+  footer{margin-top:28px;text-align:center;color:var(--grey);font-size:15px}
+  footer b{font:italic 700 22px "Playfair Display",serif;color:var(--bordo);display:block}
+  @media (max-width:420px){h1{font-size:34px} main{padding:18px 14px 50px 22px} .tiles{grid-template-columns:1fr 1fr} .tile{min-height:88px;padding:10px} .tile .q{font-size:19px} .tile svg{width:26px;height:26px;flex-basis:26px}}
+</style>
+</head>
+<body>
+<div class="tri"></div>
+<div class="flag"><i></i>Italiano A2</div>
+<main>
+  <a class="back" href="./">← Все упражнения</a>
+  <div class="brand">Italiano passo passo · кино</div>
+  <h1>Malèna: Ricordati di me</h1>
+  <p class="sub">Финал фильма Торнаторе: «Ho conosciuto tante donne che m'hanno detto “Ricordati di me”, e io le ho scordate tutte. Ancora oggi è lei l'unica che non ho mai dimenticato.»</p>
+
+  <section class="card">
+    <h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#2E2224" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 6l2-3M13 6l2-3"/></svg>Фразы из фильма</h2>
+    <div class="tiles">
+      <button class="tile">
+        <div class="top"><svg viewBox="0 0 24 24" fill="none" stroke="#2E2224" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/></svg><span class="q">Buona fortuna</span></div>
+        <div class="hint">Удачи</div>
+        <div class="ex"><i><b class="di">Buona fortuna</b>, signora Malèna.</i><small>Удачи, синьора Малена.</small><div class="note">Единственная фраза Ренато за весь фильм.</div></div>
+      </button>
+      <button class="tile">
+        <div class="top"><svg viewBox="0 0 24 24" fill="none" stroke="#2E2224" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="q">Ricordati di me</span></div>
+        <div class="hint">Помни меня</div>
+        <div class="ex"><i><b class="di">Ricordati di</b> me.</i><small>Помни меня. (ricordarsi di + кто/что)</small><div class="note">ricordati = ricorda + ti: в просьбе местоимение приклеивается в конце.</div></div>
+      </button>
+      <button class="tile">
+        <div class="top"><svg viewBox="0 0 24 24" fill="none" stroke="#2E2224" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l16 16"/><path d="M9 5h9v9M6 8v10h10"/></svg><span class="q">Le ho scordate tutte</span></div>
+        <div class="hint">Я всех их забыл</div>
+        <div class="ex"><i>Le <b class="di">ho scordate</b> tutte.</i><small>Я их всех забыл. (scordare = dimenticare)</small><div class="note">le = их (женщин), поэтому scordat<b>e</b> — окончание как у le.</div></div>
+      </button>
+      <button class="tile">
+        <div class="top"><svg viewBox="0 0 24 24" fill="none" stroke="#2E2224" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M3 12h18"/></svg><span class="q">Non ho mai dimenticato</span></div>
+        <div class="hint">Никогда не забывал</div>
+        <div class="ex"><i>Non <b class="di">ho mai</b> dimenticato.</i><small>Я никогда не забывал.</small><div class="note">non + ho + mai + dimenticato — mai в середине.</div></div>
+      </button>
+    </div>
+    <p class="tap">Нажмите на карточку, чтобы увидеть разбор</p>
+  </section>
+
+  <section class="card">
+    <h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#2E2224" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Помнить и забывать</h2>
+    <p><b>Ricordarsi di</b> + кто/что — помнить о ком-то. Глагол возвратный: <i>mi ricordo, ti ricordi, si ricorda…</i></p>
+    <div class="rule"><i>Mi ricordo <b class="di">di</b> te.</i> — Я тебя помню. · <i>Ricordati <b class="di">di</b> me!</i> — Помни меня!</div>
+    <p style="margin-top:12px"><b>Dimenticare</b> (или <b>scordare</b>) — забыть. Предлог не нужен:</p>
+    <div class="rule"><i>Ho dimenticato le chiavi.</i> — Я забыла ключи. · <i>Non dimenticarmi!</i> — Не забывай меня!</div>
+    <p style="margin-top:12px">Как сказать «Не забывай меня»? <b>Non dimenticarmi!</b> или <b>Non ti scordar di me</b> — так называется и старая итальянская песня.</p>
+  </section>
+
+  <section class="card">
+    <h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#2E2224" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg>Никогда: non … mai</h2>
+    <p>В passato prossimo <b>mai</b> стоит между вспомогательным глаголом и причастием:</p>
+    <div class="rule"><i>Non <b class="di">ho mai</b> dimenticato.</i> — Я никогда не забывал.<br><i>Non <b class="di">sono mai</b> stata a Roma.</i> — Я никогда не была в Риме.</div>
+  </section>
+
+  <section class="card" id="ex1">
+    <h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#2E2224" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"/></svg>1. Ricordarsi или dimenticare?</h2>
+    <p class="tr">Выберите правильный вариант.</p>
+    <div class="qq" data-a="0"><div class="s"><span class="gap">…</span> me!</div><div class="tr">Помни меня!</div><div class="opts"><button>Ricordati di</button><button>Dimenticati</button><button>Ricorda di</button></div><div class="fb"></div></div>
+    <div class="qq" data-a="1"><div class="s">Ho <span class="gap">…</span> le chiavi a casa.</div><div class="tr">Я забыла ключи дома.</div><div class="opts"><button>dimenticato di</button><button>dimenticato</button><button>ricordato</button></div><div class="fb"></div></div>
+    <div class="qq" data-a="2"><div class="s">Ti <span class="gap">…</span> di me?</div><div class="tr">Ты меня помнишь?</div><div class="opts"><button>ricorda</button><button>dimentichi</button><button>ricordi</button></div><div class="fb"></div></div>
+    <div class="qq" data-a="0"><div class="s">Mi <span class="gap">…</span> sempre di lei.</div><div class="tr">Я всегда помню о ней.</div><div class="opts"><button>ricordo</button><button>ricordi</button><button>dimentico</button></div><div class="fb"></div></div>
+    <div class="qq" data-a="1"><div class="s">Non <span class="gap">…</span>!</div><div class="tr">Не забывай меня!</div><div class="opts"><button>dimenticare di me</button><button>dimenticarmi</button><button>ricordarmi</button></div><div class="fb"></div></div>
+    <div class="score"></div>
+  </section>
+
+  <section class="card" id="ex2">
+    <h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#2E2224" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="m13 7 4 4"/></svg>2. Куда поставить mai?</h2>
+    <p class="tr">Passato prossimo и место слова mai.</p>
+    <div class="qq" data-a="0"><div class="s">Non <span class="gap">…</span> dimenticato.</div><div class="tr">Я никогда не забывал.</div><div class="opts"><button>ho mai</button><button>mai ho</button><button>ho dimenticato mai</button></div><div class="fb"></div></div>
+    <div class="qq" data-a="1"><div class="s">Non <span class="gap">…</span> a Roma.</div><div class="tr">Я никогда не была в Риме.</div><div class="opts"><button>mai sono stata</button><button>sono mai stata</button><button>sono stata mai</button></div><div class="fb"></div></div>
+    <div class="qq" data-a="2"><div class="s"><span class="gap">…</span> tante donne.</div><div class="tr">Я знал много женщин.</div><div class="opts"><button>Conoscevo mai</button><button>Sono conosciuto</button><button>Ho conosciuto</button></div><div class="fb"></div></div>
+    <div class="qq" data-a="0"><div class="s">Le <span class="gap">…</span> tutte.</div><div class="tr">Я их всех забыл. (le = их, женщин)</div><div class="opts"><button>ho scordate</button><button>ho scordato</button><button>sono scordate</button></div><div class="fb"></div></div>
+    <div class="qq" data-a="1"><div class="s">Non <span class="gap">…</span> il tango.</div><div class="tr">Я никогда не танцевала танго.</div><div class="opts"><button>mai ho ballato</button><button>ho mai ballato</button><button>ho ballato mai</button></div><div class="fb"></div></div>
+    <div class="score"></div>
+  </section>
+
+  <section class="card" id="ex3">
+    <h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#2E2224" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v10H9l-5 4z"/></svg>3. А вам?</h2>
+    <p>Кого или что вы никогда не забудете? Напишите 2–3 фразы.</p>
+    <div class="chips">
+      <button>Non ho mai dimenticato…</button><button>Mi ricordo sempre di…</button><button>Non dimenticarmi!</button><button>Non sono mai stata a…</button>
+    </div>
+    <textarea id="mine" placeholder="Non ho mai dimenticato… Mi ricordo di…"></textarea>
+    <div class="row"><button class="btn" id="copy">Скопировать</button></div>
+    <div class="done" id="copied">Скопировано! Вставьте ответ в комментарии под рилс — мы проверим ✍️</div>
+  </section>
+
+  <div class="next"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#7A1E2B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M10 10l5 2.5-5 2.5z"/></svg><div>Смотрите рилс «Malèna» в нашем Instagram <b>@ip_italiano</b></div></div>
+  <section class="cta">
+    <h2>Приходите к нам на занятия</h2>
+    <p>Напишите, чтобы узнать больше: расскажите о своём уровне и задачах — мы предложим, с чего начать.</p>
+    <div class="contacts">
+      <a href="https://wa.me/393446648085?text=Ciao%2C%20%D0%9D%D0%B0%D0%B4%D0%B5%D0%B6%D0%B4%D0%B0%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%20%D0%BE%20%D0%B7%D0%B0%D0%BD%D1%8F%D1%82%D0%B8%D1%8F%D1%85%20%D0%B8%D1%82%D0%B0%D0%BB%D1%8C%D1%8F%D0%BD%D1%81%D0%BA%D0%B8%D0%BC." target="_blank" rel="noopener">WhatsApp</a>
+      <a href="https://t.me/n_pavluchenko" target="_blank" rel="noopener">Telegram</a>
+      <a href="https://instagram.com/ip_italiano" target="_blank" rel="noopener">Instagram</a>
+    </div>
+    <a class="more" href="./">← Ещё упражнения</a>
+  </section>
+
+  <footer><b>Italiano passo passo</b>итальянский язык онлайн · @ip_italiano</footer>
+</main>
+<script>
+/* схема: карточки раскрываются по нажатию */
+document.querySelectorAll('.tile').forEach(t=>t.addEventListener('click',()=>t.classList.toggle('open')));
+
+/* упражнения */
+const hints={
+  ex1:'Ricordarsi — с di и возвратным местоимением (mi, ti, si…). Dimenticare — без предлога: dimentico le chiavi.',
+  ex2:'Схема: non + avere/essere + mai + причастие. Mai стоит между вспомогательным глаголом и причастием.'
+};
+document.querySelectorAll('.card .qq').forEach(q=>{
+  const btns=[...q.querySelectorAll('.opts button')], fb=q.querySelector('.fb'), a=+q.dataset.a, gap=q.querySelector('.gap'), id=q.closest('.card').id;
+  btns.forEach((b,i)=>b.addEventListener('click',()=>{
+    if(q.dataset.done) return;
+    if(i===a){
+      b.classList.add('ok'); btns.forEach(x=>x.disabled=true); q.dataset.done=q.dataset.tries?'2':'1';
+      fb.className='fb ok'; fb.textContent='Giusto! 👍'; if(gap) gap.textContent=b.textContent;
+    }else{
+      b.classList.add('bad'); b.disabled=true; q.dataset.tries='1';
+      fb.className='fb bad'; fb.textContent=hints[id];
+    }
+    const card=q.closest('.card'), qs=[...card.querySelectorAll('.qq')];
+    if(qs.every(x=>x.dataset.done)){
+      const first=qs.filter(x=>x.dataset.done==='1').length;
+      card.querySelector('.score').textContent=`С первой попытки: ${first} из ${qs.length}`;
+    }
+  }));
+});
+const ta=document.getElementById('mine');
+document.querySelectorAll('.chips button').forEach(c=>c.addEventListener('click',()=>{
+  ta.value=(ta.value&&!ta.value.endsWith(' ')&&!ta.value.endsWith('\n')?ta.value+' ':ta.value)+c.textContent.replace('…',' ');
+  ta.focus();
+}));
+document.getElementById('copy').addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(ta.value)}catch(e){ta.select();document.execCommand('copy')}
+  document.getElementById('copied').style.display='block';
+});
+</script>
+</body>
+</html>
