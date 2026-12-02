@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bellucci: Mi sento solo un’attrice — Italiano passo passo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--bordo:#7A1E2B;--ink:#2E2224;--grey:#7a6a66;--line:#eadfd6;--ok:#2f7d4f;--bad:#b3261e;--soft:#fbf7f3;--gold:#C9A04A}
+  *{box-sizing:border-box}
+  body{margin:0;background:#fff;color:var(--ink);font:17px/1.45 "Source Sans 3",system-ui,sans-serif}
+  .tri{position:fixed;left:0;top:0;bottom:0;width:8px;background:linear-gradient(#009246 0 33.3%,#f4f5f0 33.3% 66.6%,#ce2b37 66.6%)}
+  .flag{position:absolute;right:14px;top:12px;text-align:center;font:600 12px "Source Sans 3",sans-serif;color:var(--grey)}
+  .flag i{display:block;width:34px;height:22px;margin:0 auto 3px;border-radius:3px;background:linear-gradient(90deg,#009246 0 33.3%,#f4f5f0 33.3% 66.6%,#ce2b37 66.6%);box-shadow:0 0 0 1px #ddd}
+  main{max-width:640px;margin:0 auto;padding:22px 20px 60px 26px}
+  .brand{font:600 13px "Source Sans 3";letter-spacing:.08em;text-transform:uppercase;color:var(--bordo)}
+  h1{font:italic 700 40px/1.1 "Playfair Display",serif;color:var(--bordo);margin:6px 0 4px}
+  h2{font:italic 700 26px/1.2 "Playfair Display",serif;color:var(--bordo);margin:0 0 4px}
+  .sub{color:var(--grey);margin:0 0 18px}
+  .card{background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:18px;margin:16px 0}
+  .ico{display:inline-block;width:28px;height:28px;vertical-align:-6px;margin-right:6px}
+  .tr{color:var(--grey);font-size:15px}
+  b.di,.di{color:var(--bordo)}
+
+  /* --- интерактивная схема --- */
+  .hub{text-align:center;margin:6px 0 12px}
+  .hub span{display:inline-grid;place-items:center;width:92px;height:92px;border-radius:50%;background:var(--bordo);color:#fff;font:italic 700 44px "Playfair Display",serif;box-shadow:0 0 0 6px #f3e3df}
+  .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+  .tile{position:relative;background:#fff;border:2px solid var(--line);border-radius:16px;padding:12px 12px 12px 12px;cursor:pointer;text-align:left;font:inherit;color:inherit;min-height:96px;transition:border-color .2s,box-shadow .2s}
+  .tile:hover{border-color:var(--bordo)}
+  .tile .top{display:flex;align-items:center;gap:8px}
+  .tile svg{flex:0 0 30px;width:30px;height:30px}
+  .tile .q{font:italic 700 22px "Playfair Display",serif;color:var(--bordo)}
+  .tile .hint{font-size:14px;color:var(--grey);margin-top:4px}
+  .tile .ex{display:none;margin-top:8px;border-top:1px dashed var(--line);padding-top:8px}
+  .tile .ex i{font:italic 700 19px "Playfair Display",serif;display:block;color:var(--ink)}
+  .tile .ex small{display:block;color:var(--grey);font-size:14px;margin-top:2px}
+  .tile .ex .note{color:var(--bordo);font-size:14px;margin-top:6px}
+  .tile.open{border-color:var(--bordo);box-shadow:0 4px 14px rgba(122,30,43,.10)}
+  .tile.open .ex{display:block}
+  .tile.open .hint{display:none}
+  .tap{text-align:center;font-size:14px;color:var(--grey);margin:8px 0 0}
+
+  /* таблица слитных */
+  .art{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:10px}
+  .art>div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 10px;text-align:center}
+  @media (max-width:420px){.art{grid-template-columns:1fr 1fr 1fr}.art>div{padding:6px 4px}.art .r{font-size:20px}.art .e{font-size:13px}}
+  .art .f{font:600 15px "Source Sans 3";color:var(--grey)}
+  .art .r{font:italic 700 22px "Playfair Display",serif;color:var(--bordo)}
+  .art .e{font-size:14px;color:var(--ink)}
+  .rule{background:#fff;border-left:4px solid var(--bordo);border-radius:0 12px 12px 0;padding:10px 12px;margin:10px 0 0}
+
+  /* упражнения (как в шаблоне) */
+  .qq{padding:12px 0;border-top:1px solid var(--line)}
+  .qq:first-of-type{border-top:0}
+  .qq .s{font:italic 700 21px "Playfair Display",serif;color:var(--ink)}
+  .opts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+  .opts button{font:700 16px "Source Sans 3";color:var(--bordo);background:#fff;border:2px solid var(--bordo);border-radius:999px;padding:7px 14px;cursor:pointer;min-height:44px}
+  #ex2 .opts button{font:italic 700 18px "Playfair Display",serif;padding:7px 18px}
+  .opts button.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+  .opts button.bad{background:#fff;border-color:var(--bad);color:var(--bad);text-decoration:line-through}
+  .opts button:disabled{cursor:default}
+  .fb{font-size:15px;margin-top:6px;min-height:1em}
+  .fb.ok{color:var(--ok)} .fb.bad{color:var(--bad)}
+  .gap{display:inline-block;min-width:70px;border-bottom:2px solid var(--bordo);text-align:center;color:var(--bordo)}
+  .score{font:700 18px "Source Sans 3";color:var(--bordo);text-align:right;margin-top:8px}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+  .chips button{font:600 15px "Source Sans 3";background:#fff;border:1px solid var(--bordo);color:var(--bordo);border-radius:999px;padding:6px 12px;cursor:pointer}
+  textarea{width:100%;min-height:110px;border:1px solid var(--line);border-radius:12px;padding:12px;font:18px "Source Sans 3";resize:vertical}
+  .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+  .btn{font:700 16px "Source Sans 3";background:var(--bordo);color:#fff;border:0;border-radius:12px;padding:12px 18px;cursor:pointer;min-height:44px}
+  .done{display:none;margin-top:8px;color:var(--ok);font-weight:600}
+  .back{display:inline-block;font:600 15px "Source Sans 3";color:var(--bordo);text-decoration:none;margin-bottom:10px}
+  .next{display:flex;align-items:center;gap:10px;background:#fff;border:2px dashed var(--bordo);border-radius:16px;padding:12px 14px;margin:16px 0 0;color:var(--bordo)}
+  .next b{font:italic 700 22px "Playfair Display",serif}
+  .cta{background:var(--bordo);color:#fff;border-radius:18px;padding:20px;margin:22px 0 0;text-align:center}
+  .cta h2{color:#fff;margin-bottom:6px}
+  .cta p{margin:0 0 14px;color:#f6e9e6}
+  .cta a{display:inline-block;background:#fff;color:var(--bordo);font:700 17px "Source Sans 3";text-decoration:none;border-radius:12px;padding:12px 20px;margin:4px}
+  .cta .contacts{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+  .cta .contacts a{flex:1 1 120px;margin:0}
+  .cta .more{display:block;margin-top:12px;color:#fff;font:600 15px "Source Sans 3";text-decoration:underline;text-underline-offset:3px;background:none;padding:0}
+  footer{margin-top:28px;text-align:center;color:var(--grey);font-size:15px}
+  footer b{font:italic 700 22px "Playfair Display",serif;color:var(--bordo);display:block}
+  @media (max-width:420px){h1{font-size:34px} main{padding:18px 14px 50px 22px} .tiles{grid-template-columns:1fr 1fr} .tile{min-height:88px;padding:10px} .tile .q{font-size:19px} .tile svg{width:26px;height:26px;flex-basis:26px}}
+</style>
+</head>
+<body>
+<div class="tri"></div>
+<div class="flag"><i></i>Italiano A2</div>
+<main>
+  <a class="back" href="./">← Все упражнения</a>
+  <div class="brand">Italiano passo passo · интервью</div>
+  <h1>Bellucci: Mi sento solo un’attrice</h1>
+  <p class="sub">Монику Беллуччи спросили в Таормине, чувствует ли она себя самой любимой итальянской дивой. Её ответ: «Non mi sento per niente questo, mi sento solo un’attrice che ama il suo lavoro e segue un percorso.»</p>
+
+  <section class="card">
+    <h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#2E2224" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 6l2-3M13 6l2-3"/></svg>Фразы из интервью</h2>
+    <div class="tiles">
+      <button class="tile">
+        <div class="top"><svg viewBox="0 0 24 24" fill="none" stroke="#2E2224" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v10H9l-5 4z"/></svg><span class="q">Senti di essere…?</span></div>
+        <div class="hint">Ты чувствуешь, что ты…?</div>
+        <div class="ex"><i><b class="di">Senti</b> di essere la diva più amata?</i><small>Ты чувствуешь себя самой любимой дивой?</small><div class="note">Журналист обращается к ней на «ты»: senti — форма для tu.</div></div>
+      </button>
+      <button class="tile">
+        <div class="top"><svg viewBox="0 0 24 24" fill="none" stroke="#2E2224" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M6 6l12 12"/></svg><span class="q">Per niente</span></div>
+        <div class="hint">Совсем не</div>
+        <div class="ex"><i>Non mi sento <b class="di">per niente</b> questo.</i><small>Я совсем себя так не чувствую.</small><div class="note">non … per niente — «совсем не», усиливает отрицание.</div></div>
+      </button>
+      <button class="tile">
+        <div class="top"><svg viewBox="0 0 24 24" fill="none" stroke="#2E2224" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><span class="q">Mi sento</span></div>
+        <div class="hint">Я чувствую себя</div>
+        <div class="ex"><i><b class="di">Mi sento</b> solo un’attrice.</i><small>Я чувствую себя просто актрисой.</small><div class="note">sentirsi + кто / какой: <em>mi sento felice</em>.</div></div>
+      </button>
+      <button class="tile">
+        <div class="top"><svg viewBox="0 0 24 24" fill="none" stroke="#2E2224" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20c4-1 4-7 8-8s4-6 8-8"/><circle cx="4" cy="20" r="1.5"/><circle cx="20" cy="4" r="1.5"/></svg><span class="q">Segue un percorso</span></div>
+        <div class="hint">Идёт своим путём</div>
+        <div class="ex"><i>Ama il suo lavoro e <b class="di">segue</b> un percorso.</i><small>Любит свою работу и идёт своим путём.</small><div class="note">seguire — следовать, идти по чему-то: <em>seguo un corso</em> — хожу на курс.</div></div>
+      </button>
+    </div>
+    <p class="tap">Нажмите на карточку, чтобы увидеть разбор</p>
+  </section>
+
+  <section class="card">
+    <h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#2E2224" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Sentire или sentirsi?</h2>
+    <p><b>Sentire</b> — слышать или чувствовать <i>что-то</i>:</p>
+    <div class="rule"><i>Sento la musica.</i> — Я слышу музыку. · <i>Sento freddo.</i> — Мне холодно.</div>
+    <p style="margin-top:12px"><b>Sentirsi</b> — чувствовать <i>себя</i> кем-то или каким-то. Нужно местоимение:</p>
+    <div class="rule"><i>Mi sento bene.</i> — Я хорошо себя чувствую. · <i>Mi sento solo un’attrice.</i> — Я чувствую себя просто актрисой.</div>
+    <div class="art" style="margin-top:12px">
+      <div><div class="f">io</div><div class="r">mi sento</div></div>
+      <div><div class="f">tu</div><div class="r">ti senti</div></div>
+      <div><div class="f">lui / lei</div><div class="r">si sente</div></div>
+      <div><div class="f">noi</div><div class="r">ci sentiamo</div></div>
+      <div><div class="f">voi</div><div class="r">vi sentite</div></div>
+      <div><div class="f">loro</div><div class="r">si sentono</div></div>
+    </div>
+    <p style="margin-top:12px">Бонус: <b>Ci sentiamo!</b> — «Созвонимся! / На связи!»</p>
+  </section>
+
+  <section class="card" id="ex1">
+    <h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#2E2224" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"/></svg>1. Какая форма?</h2>
+    <p class="tr">Выберите форму sentirsi.</p>
+    <div class="qq" data-a="0"><div class="s">Oggi <span class="gap">…</span> molto stanca.</div><div class="tr">Сегодня я чувствую себя очень уставшей.</div><div class="opts"><button>mi sento</button><button>ti senti</button><button>si sente</button></div><div class="fb"></div></div>
+    <div class="qq" data-a="1"><div class="s">Come <span class="gap">…</span>?</div><div class="tr">Как ты себя чувствуешь?</div><div class="opts"><button>mi sento</button><button>ti senti</button><button>si sentono</button></div><div class="fb"></div></div>
+    <div class="qq" data-a="2"><div class="s">Marco non <span class="gap">…</span> bene.</div><div class="tr">Марко плохо себя чувствует.</div><div class="opts"><button>mi sento</button><button>ci sentiamo</button><button>si sente</button></div><div class="fb"></div></div>
+    <div class="qq" data-a="0"><div class="s">Qui <span class="gap">…</span> a casa.</div><div class="tr">Здесь мы чувствуем себя как дома.</div><div class="opts"><button>ci sentiamo</button><button>vi sentite</button><button>si sentono</button></div><div class="fb"></div></div>
+    <div class="qq" data-a="2"><div class="s">Le ragazze <span class="gap">…</span> felici.</div><div class="tr">Девушки чувствуют себя счастливыми.</div><div class="opts"><button>si sente</button><button>vi sentite</button><button>si sentono</button></div><div class="fb"></div></div>
+    <div class="score"></div>
+  </section>
+
+  <section class="card" id="ex2">
+    <h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#2E2224" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="m13 7 4 4"/></svg>2. Sentire или sentirsi?</h2>
+    <p class="tr">Слышать / чувствовать что-то — или чувствовать себя?</p>
+    <div class="qq" data-a="0"><div class="s"><span class="gap">…</span> freddo, chiudi la finestra!</div><div class="tr">Мне холодно, закрой окно!</div><div class="opts"><button>Sento</button><button>Mi sento</button></div><div class="fb"></div></div>
+    <div class="qq" data-a="1"><div class="s">Oggi <span class="gap">…</span> benissimo!</div><div class="tr">Сегодня я чувствую себя прекрасно!</div><div class="opts"><button>sento</button><button>mi sento</button></div><div class="fb"></div></div>
+    <div class="qq" data-a="0"><div class="s">Non ti <span class="gap">…</span>, parla più forte!</div><div class="tr">Я тебя не слышу, говори громче!</div><div class="opts"><button>sento</button><button>senti</button></div><div class="fb"></div></div>
+    <div class="qq" data-a="1"><div class="s"><span class="gap">…</span> domani!</div><div class="tr">Созвонимся завтра!</div><div class="opts"><button>Sentiamo</button><button>Ci sentiamo</button></div><div class="fb"></div></div>
+    <div class="qq" data-a="0"><div class="s">Non mi sento <span class="gap">…</span> una diva.</div><div class="tr">Я совсем не чувствую себя дивой.</div><div class="opts"><button>per niente</button><button>niente per</button></div><div class="fb"></div></div>
+    <div class="score"></div>
+  </section>
+
+  <section class="card" id="ex3">
+    <h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#2E2224" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v10H9l-5 4z"/></svg>3. Come ti senti oggi?</h2>
+    <p>Как вы себя чувствуете сегодня? Ответьте одной-двумя фразами с <b>mi sento</b>.</p>
+    <div class="chips">
+      <button>Oggi mi sento bene.</button><button>Mi sento un po’ stanca.</button><button>Mi sento felice perché…</button><button>Non mi sento per niente…</button>
+    </div>
+    <textarea id="mine" placeholder="Oggi mi sento…"></textarea>
+    <div class="row"><button class="btn" id="copy">Скопировать</button></div>
+    <div class="done" id="copied">Скопировано! Вставьте ответ в комментарии под рилс — мы проверим ✍️</div>
+  </section>
+
+  <div class="next"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#7A1E2B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 6l2-3M13 6l2-3"/></svg><div>Ещё с Моникой Беллуччи: <a href="malena.html" style="color:var(--bordo)"><b>Malèna: Ricordati di me</b></a></div></div>
+  <section class="cta">
+    <h2>Приходите к нам на занятия</h2>
+    <p>Напишите, чтобы узнать больше: расскажите о своём уровне и задачах — мы предложим, с чего начать.</p>
+    <div class="contacts">
+      <a href="https://wa.me/393446648085?text=Ciao%2C%20%D0%9D%D0%B0%D0%B4%D0%B5%D0%B6%D0%B4%D0%B0%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%20%D0%BE%20%D0%B7%D0%B0%D0%BD%D1%8F%D1%82%D0%B8%D1%8F%D1%85%20%D0%B8%D1%82%D0%B0%D0%BB%D1%8C%D1%8F%D0%BD%D1%81%D0%BA%D0%B8%D0%BC." target="_blank" rel="noopener">WhatsApp</a>
+      <a href="https://t.me/n_pavluchenko" target="_blank" rel="noopener">Telegram</a>
+      <a href="https://instagram.com/ip_italiano" target="_blank" rel="noopener">Instagram</a>
+    </div>
+    <a class="more" href="./">← Ещё упражнения</a>
+  </section>
+
+  <footer><b>Italiano passo passo</b>итальянский язык онлайн · @ip_italiano</footer>
+</main>
+<script>
+/* схема: карточки раскрываются по нажатию */
+document.querySelectorAll('.tile').forEach(t=>t.addEventListener('click',()=>t.classList.toggle('open')));
+
+/* упражнения */
+const hints={
+  ex1:'Посмотрите на подлежащее: io — mi sento, tu — ti senti, lui/lei — si sente, noi — ci sentiamo, loro — si sentono.',
+  ex2:'Чувствовать или слышать что-то — sentire (sento freddo). Чувствовать себя — sentirsi (mi sento bene).'
+};
+document.querySelectorAll('.card .qq').forEach(q=>{
+  const btns=[...q.querySelectorAll('.opts button')], fb=q.querySelector('.fb'), a=+q.dataset.a, gap=q.querySelector('.gap'), id=q.closest('.card').id;
+  btns.forEach((b,i)=>b.addEventListener('click',()=>{
+    if(q.dataset.done) return;
+    if(i===a){
+      b.classList.add('ok'); btns.forEach(x=>x.disabled=true); q.dataset.done=q.dataset.tries?'2':'1';
+      fb.className='fb ok'; fb.textContent='Giusto! 👍'; if(gap) gap.textContent=b.textContent;
+    }else{
+      b.classList.add('bad'); b.disabled=true; q.dataset.tries='1';
+      fb.className='fb bad'; fb.textContent=hints[id];
+    }
+    const card=q.closest('.card'), qs=[...card.querySelectorAll('.qq')];
+    if(qs.every(x=>x.dataset.done)){
+      const first=qs.filter(x=>x.dataset.done==='1').length;
+      card.querySelector('.score').textContent=`С первой попытки: ${first} из ${qs.length}`;
+    }
+  }));
+});
+const ta=document.getElementById('mine');
+document.querySelectorAll('.chips button').forEach(c=>c.addEventListener('click',()=>{
+  ta.value=(ta.value&&!ta.value.endsWith(' ')&&!ta.value.endsWith('\n')?ta.value+' ':ta.value)+c.textContent.replace('…',' ');
+  ta.focus();
+}));
+document.getElementById('copy').addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(ta.value)}catch(e){ta.select();document.execCommand('copy')}
+  document.getElementById('copied').style.display='block';
+});
+</script>
+</body>
+</html>
