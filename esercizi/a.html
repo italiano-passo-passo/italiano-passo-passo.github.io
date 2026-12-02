@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Предлог A — интерактивная схема · Italiano passo passo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--bordo:#7A1E2B;--ink:#2E2224;--grey:#7a6a66;--line:#eadfd6;--ok:#2f7d4f;--bad:#b3261e;--soft:#fbf7f3;--gold:#C9A04A}
+  *{box-sizing:border-box}
+  body{margin:0;background:#fff;color:var(--ink);font:17px/1.45 "Source Sans 3",system-ui,sans-serif}
+  .tri{position:fixed;left:0;top:0;bottom:0;width:8px;background:linear-gradient(#009246 0 33.3%,#f4f5f0 33.3% 66.6%,#ce2b37 66.6%)}
+  .flag{position:absolute;right:14px;top:12px;text-align:center;font:600 12px "Source Sans 3",sans-serif;color:var(--grey)}
+  .flag i{display:block;width:34px;height:22px;margin:0 auto 3px;border-radius:3px;background:linear-gradient(90deg,#009246 0 33.3%,#f4f5f0 33.3% 66.6%,#ce2b37 66.6%);box-shadow:0 0 0 1px #ddd}
+  main{max-width:640px;margin:0 auto;padding:22px 20px 60px 26px}
+  .brand{font:600 13px "Source Sans 3";letter-spacing:.08em;text-transform:uppercase;color:var(--bordo)}
+  h1{font:italic 700 40px/1.1 "Playfair Display",serif;color:var(--bordo);margin:6px 0 4px}
+  h2{font:italic 700 26px/1.2 "Playfair Display",serif;color:var(--bordo);margin:0 0 4px}
+  .sub{color:var(--grey);margin:0 0 18px}
+  .card{background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:18px;margin:16px 0}
+  .ico{display:inline-block;width:28px;height:28px;vertical-align:-6px;margin-right:6px}
+  .tr{color:var(--grey);font-size:15px}
+  b.di,.di{color:var(--bordo)}
+
+  /* --- интерактивная схема --- */
+  .hub{text-align:center;margin:6px 0 12px}
+  .hub span{display:inline-grid;place-items:center;width:92px;height:92px;border-radius:50%;background:var(--bordo);color:#fff;font:italic 700 44px "Playfair Display",serif;box-shadow:0 0 0 6px #f3e3df}
+  .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+  .tile{position:relative;background:#fff;border:2px solid var(--line);border-radius:16px;padding:12px 12px 12px 12px;cursor:pointer;text-align:left;font:inherit;color:inherit;min-height:96px;transition:border-color .2s,box-shadow .2s}
+  .tile:hover{border-color:var(--bordo)}
+  .tile .top{display:flex;align-items:center;gap:8px}
+  .tile svg{flex:0 0 30px;width:30px;height:30px}
+  .tile .q{font:italic 700 22px "Playfair Display",serif;color:var(--bordo)}
+  .tile .hint{font-size:14px;color:var(--grey);margin-top:4px}
+  .tile .ex{display:none;margin-top:8px;border-top:1px dashed var(--line);padding-top:8px}
+  .tile .ex i{font:italic 700 19px "Playfair Display",serif;display:block;color:var(--ink)}
+  .tile .ex small{display:block;color:var(--grey);font-size:14px;margin-top:2px}
+  .tile .ex .note{color:var(--bordo);font-size:14px;margin-top:6px}
+  .tile.open{border-color:var(--bordo);box-shadow:0 4px 14px rgba(122,30,43,.10)}
+  .tile.open .ex{display:block}
+  .tile.open .hint{display:none}
+  .tap{text-align:center;font-size:14px;color:var(--grey);margin:8px 0 0}
+
+  /* таблица слитных */
+  .art{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:10px}
+  .art>div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 10px;text-align:center}
+  @media (max-width:420px){.art{grid-template-columns:1fr 1fr 1fr}.art>div{padding:6px 4px}.art .r{font-size:20px}.art .e{font-size:13px}}
+  .art .f{font:600 15px "Source Sans 3";color:var(--grey)}
+  .art .r{font:italic 700 22px "Playfair Display",serif;color:var(--bordo)}
+  .art .e{font-size:14px;color:var(--ink)}
+  .rule{background:#fff;border-left:4px solid var(--bordo);border-radius:0 12px 12px 0;padding:10px 12px;margin:10px 0 0}
+
+  /* упражнения (как в шаблоне) */
+  .qq{padding:12px 0;border-top:1px solid var(--line)}
+  .qq:first-of-type{border-top:0}
+  .qq .s{font:italic 700 21px "Playfair Display",serif;color:var(--ink)}
+  .opts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+  .opts button{font:700 16px "Source Sans 3";color:var(--bordo);background:#fff;border:2px solid var(--bordo);border-radius:999px;padding:7px 14px;cursor:pointer;min-height:44px}
+  #ex2 .opts button{font:italic 700 18px "Playfair Display",serif;padding:7px 18px}
+  .opts button.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+  .opts button.bad{background:#fff;border-color:var(--bad);color:var(--bad);text-decoration:line-through}
+  .opts button:disabled{cursor:default}
+  .fb{font-size:15px;margin-top:6px;min-height:1em}
+  .fb.ok{color:var(--ok)} .fb.bad{color:var(--bad)}
+  .gap{display:inline-block;min-width:70px;border-bottom:2px solid var(--bordo);text-align:center;color:var(--bordo)}
+  .score{font:700 18px "Source Sans 3";color:var(--bordo);text-align:right;margin-top:8px}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+  .chips button{font:600 15px "Source Sans 3";background:#fff;border:1px solid var(--bordo);color:var(--bordo);border-radius:999px;padding:6px 12px;cursor:pointer}
+  textarea{width:100%;min-height:110px;border:1px solid var(--line);border-radius:12px;padding:12px;font:18px "Source Sans 3";resize:vertical}
+  .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+  .btn{font:700 16px "Source Sans 3";background:var(--bordo);color:#fff;border:0;border-radius:12px;padding:12px 18px;cursor:pointer;min-height:44px}
+  .done{display:none;margin-top:8px;color:var(--ok);font-weight:600}
+  .back{display:inline-block;font:600 15px "Source Sans 3";color:var(--bordo);text-decoration:none;margin-bottom:10px}
+  .next{display:flex;align-items:center;gap:10px;background:#fff;border:2px dashed var(--bordo);border-radius:16px;padding:12px 14px;margin:16px 0 0;color:var(--bordo)}
+  .next b{font:italic 700 22px "Playfair Display",serif}
+  .cta{background:var(--bordo);color:#fff;border-radius:18px;padding:20px;margin:22px 0 0;text-align:center}
+  .cta h2{color:#fff;margin-bottom:6px}
+  .cta p{margin:0 0 14px;color:#f6e9e6}
+  .cta a{display:inline-block;background:#fff;color:var(--bordo);font:700 17px "Source Sans 3";text-decoration:none;border-radius:12px;padding:12px 20px;margin:4px}
+  .cta .contacts{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+  .cta .contacts a{flex:1 1 120px;margin:0}
+  .cta .more{display:block;margin-top:12px;color:#fff;font:600 15px "Source Sans 3";text-decoration:underline;text-underline-offset:3px;background:none;padding:0}
+  footer{margin-top:28px;text-align:center;color:var(--grey);font-size:15px}
+  footer b{font:italic 700 22px "Playfair Display",serif;color:var(--bordo);display:block}
+  @media (max-width:420px){h1{font-size:34px} main{padding:18px 14px 50px 22px} .tiles{grid-template-columns:1fr 1fr} .tile{min-height:88px;padding:10px} .tile .q{font-size:19px} .tile svg{width:26px;height:26px;flex-basis:26px}}
+</style>
+</head>
+<body>
+<div class="tri"></div>
+<div class="flag"><i></i>Italiano A1</div>
+<main>
+  <a class="back" href="./">← Все упражнения</a>
+  <div class="brand">Italiano passo passo · неделя предлогов · 3</div>
+  <h1>Предлог A</h1>
+  <p class="sub">A отвечает на вопросы куда? где? (с городами), кому? во сколько? и как? Главная ловушка для русских: «еду в Рим» — это <b>a</b> Roma, а не in Roma.</p>
+
+  <section class="card">
+    <h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#2E2224" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><circle cx="4.5" cy="5" r="1.8"/><circle cx="19.5" cy="5" r="1.8"/><circle cx="4.5" cy="19" r="1.8"/><circle cx="19.5" cy="19" r="1.8"/><path d="M6 6.3 9.8 9.8M18 6.3l-3.8 3.5M6 17.7l3.8-3.5M18 17.7l-3.8-3.5"/></svg>Схема</h2>
+    <div class="hub"><span>a</span></div>
+    <div class="tiles">
+      <button class="tile">
+        <div class="top"><svg viewBox="0 0 24 24" fill="none" stroke="#2E2224" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10l4-3v14M9 21V5l6 3v13M15 21v-9h4v9"/></svg><span class="q">Город?</span></div>
+        <div class="hint">куда? где? — с городами</div>
+        <div class="ex"><i>Vado <b class="di">a</b> Roma.</i><small>Еду в Рим.</small><i style="margin-top:4px">Abito <b class="di">a</b> Palermo.</i><small>Живу в Палермо.</small><div class="note">Город — a, страна — in: <em>a Roma, in Italia</em>.</div></div>
+      </button>
+      <button class="tile">
+        <div class="top"><svg viewBox="0 0 24 24" fill="none" stroke="#2E2224" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg><span class="q">Дом, школа</span></div>
+        <div class="hint">несколько «своих» мест</div>
+        <div class="ex"><i>Sono <b class="di">a</b> casa.</i><small>Я дома.</small><i style="margin-top:4px">Vado <b class="di">a</b> scuola.</i><small>Иду в школу.</small><div class="note">Запомнить парами: a casa, a scuola, a letto, a teatro.</div></div>
+      </button>
+      <button class="tile">
+        <div class="top"><svg viewBox="0 0 24 24" fill="none" stroke="#2E2224" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span class="q">Кому?</span></div>
+        <div class="hint">наш дательный падеж</div>
+        <div class="ex"><i>Scrivo <b class="di">a</b> Marco.</i><small>Пишу Марко.</small><i style="margin-top:4px">Telefono <b class="di">alla</b> mamma.</i><small>Звоню маме.</small><div class="note">Но идти к человеку — da: <em>vado da Marco</em>.</div></div>
+      </button>
+      <button class="tile">
+        <div class="top"><svg viewBox="0 0 24 24" fill="none" stroke="#2E2224" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="q">Во сколько?</span></div>
+        <div class="hint">время по часам</div>
+        <div class="ex"><i><b class="di">Alle</b> otto.</i><small>В восемь.</small><i style="margin-top:4px"><b class="di">A</b> mezzogiorno.</i><small>В полдень.</small><div class="note">a + le = alle: часы всегда с артиклем.</div></div>
+      </button>
+      <button class="tile">
+        <div class="top"><svg viewBox="0 0 24 24" fill="none" stroke="#2E2224" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3c-1.7 0-3 2-3 4.5S6 12 8 12s2.5-2 2.5-4.5S9.7 3 8 3zM6 14h4l-.5 4a2 2 0 0 1-3 0z"/><path d="M16 9c-1.7 0-2.5 2-2.5 4.5S14 18 16 18s3-2 3-4.5S17.7 9 16 9zM14 20h4"/></svg><span class="q">Как?</span></div>
+        <div class="hint">способ</div>
+        <div class="ex"><i>Vado <b class="di">a</b> piedi.</i><small>Иду пешком.</small><i style="margin-top:4px">fatto <b class="di">a</b> mano</i><small>сделано вручную</small><div class="note">Но транспорт — in: <em>in treno, in macchina</em>.</div></div>
+      </button>
+      <button class="tile">
+        <div class="top"><svg viewBox="0 0 24 24" fill="none" stroke="#2E2224" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h4M8 6v4"/><path d="M14 8h4"/><path d="M4 14h16v6H4z"/></svg><span class="q">a + il</span></div>
+        <div class="hint">слитные формы</div>
+        <div class="ex"><i>Andiamo <b class="di">al</b> mare.</i><small>Едем на море.</small><div class="note">Есть артикль — a сливается с ним. Таблица ниже ↓</div></div>
+      </button>
+    </div>
+    <p class="tap">Нажмите на карточку, чтобы увидеть пример</p>
+  </section>
+
+  <section class="card">
+    <h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#2E2224" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10l4-3v14M9 21V5l6 3v13M15 21v-9h4v9"/></svg>A или in?</h2>
+    <p><b>Город</b> → <b class="di">a</b>:</p>
+    <div class="rule"><i>Vivo <b class="di">a</b> Milano. Vado <b class="di">a</b> Parigi.</i> — Живу в Милане. Еду в Париж.</div>
+    <p style="margin-top:12px"><b>Страна, регион</b> → <b>in</b>:</p>
+    <div class="rule"><i>Vivo <b>in</b> Italia. Vado <b>in</b> Sicilia.</i> — Живу в Италии. Еду на Сицилию.</div>
+    <p style="margin-top:12px">Для итальянского неважно, «где» или «куда»: <i>sono a Roma</i> и <i>vado a Roma</i> — одно и то же <b class="di">a</b>.</p>
+  </section>
+
+  <section class="card">
+    <h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#2E2224" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M10 4v16"/></svg>a + артикль</h2>
+    <p>Если перед словом стоит артикль, <b>a</b> с ним сливается:</p>
+    <div class="art">
+      <div><div class="f">a + il</div><div class="r">al</div><div class="e">al mare</div></div>
+      <div><div class="f">a + lo</div><div class="r">allo</div><div class="e">allo stadio</div></div>
+      <div><div class="f">a + l’</div><div class="r">all’</div><div class="e">all’aeroporto</div></div>
+      <div><div class="f">a + la</div><div class="r">alla</div><div class="e">alla stazione</div></div>
+      <div><div class="f">a + i</div><div class="r">ai</div><div class="e">ai genitori</div></div>
+      <div><div class="f">a + gli</div><div class="r">agli</div><div class="e">agli amici</div></div>
+      <div><div class="f">a + le</div><div class="r">alle</div><div class="e">alle otto</div></div>
+    </div>
+    <div class="rule">С городами и именами артикля нет: <i>a Roma</i>, <i>a Marco</i>.</div>
+  </section>
+
+  <section class="card" id="ex1">
+    <h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#2E2224" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"/></svg>1. Зачем здесь a?</h2>
+    <p class="tr">На какой вопрос отвечает a в каждой фразе?</p>
+    <div class="qq" data-a="0"><div class="s">Domani vado <b class="di">a</b> Milano.</div><div class="tr">Завтра еду в Милан.</div><div class="opts"><button>Город</button><button>Кому?</button><button>Во сколько?</button><button>Как?</button></div><div class="fb"></div></div>
+    <div class="qq" data-a="1"><div class="s">Scrivo un messaggio <b class="di">a</b> Giulia.</div><div class="tr">Пишу сообщение Джулии.</div><div class="opts"><button>Город</button><button>Кому?</button><button>Во сколько?</button><button>Как?</button></div><div class="fb"></div></div>
+    <div class="qq" data-a="2"><div class="s">Il film comincia <b class="di">alle</b> nove.</div><div class="tr">Фильм начинается в девять.</div><div class="opts"><button>Город</button><button>Кому?</button><button>Во сколько?</button><button>Как?</button></div><div class="fb"></div></div>
+    <div class="qq" data-a="3"><div class="s">Vado al lavoro <b class="di">a</b> piedi.</div><div class="tr">Хожу на работу пешком.</div><div class="opts"><button>Город</button><button>Кому?</button><button>Во сколько?</button><button>Как?</button></div><div class="fb"></div></div>
+    <div class="qq" data-a="0"><div class="s">Abito <b class="di">a</b> Catania.</div><div class="tr">Живу в Катании.</div><div class="opts"><button>Город</button><button>Кому?</button><button>Во сколько?</button><button>Как?</button></div><div class="fb"></div></div>
+    <div class="qq" data-a="1"><div class="s">Regalo un libro <b class="di">a</b> mio fratello.</div><div class="tr">Дарю книгу брату.</div><div class="opts"><button>Город</button><button>Кому?</button><button>Во сколько?</button><button>Как?</button></div><div class="fb"></div></div>
+    <div class="score"></div>
+  </section>
+
+  <section class="card" id="ex2">
+    <h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#2E2224" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="m13 7 4 4"/></svg>2. A, in или da? Al или alla?</h2>
+    <p class="tr">Город или страна? Место или человек? Есть ли артикль?</p>
+    <div class="qq" data-a="0"><div class="s">Vado <span class="gap">…</span> Roma.</div><div class="tr">Еду в Рим.</div><div class="opts"><button>a</button><button>in</button><button>da</button></div><div class="fb"></div></div>
+    <div class="qq" data-a="1"><div class="s">Vivo <span class="gap">…</span> Italia.</div><div class="tr">Живу в Италии.</div><div class="opts"><button>a</button><button>in</button><button>da</button></div><div class="fb"></div></div>
+    <div class="qq" data-a="1"><div class="s">Stasera vado <span class="gap">…</span> Marco.</div><div class="tr">Сегодня вечером иду к Марко.</div><div class="opts"><button>a</button><button>da</button><button>in</button></div><div class="fb"></div></div>
+    <div class="qq" data-a="0"><div class="s">Stasera resto <span class="gap">…</span> casa.</div><div class="tr">Сегодня вечером остаюсь дома.</div><div class="opts"><button>a</button><button>in</button><button>al</button></div><div class="fb"></div></div>
+    <div class="qq" data-a="1"><div class="s">Ci vediamo <span class="gap">…</span> otto.</div><div class="tr">Увидимся в восемь.</div><div class="opts"><button>a</button><button>alle</button><button>al</button></div><div class="fb"></div></div>
+    <div class="qq" data-a="1"><div class="s">Domani andiamo <span class="gap">…</span> mare.</div><div class="tr">Завтра едем на море. (il mare)</div><div class="opts"><button>a</button><button>al</button><button>alla</button></div><div class="fb"></div></div>
+    <div class="qq" data-a="1"><div class="s">Arrivo <span class="gap">…</span> stazione.</div><div class="tr">Приезжаю на вокзал. (la stazione)</div><div class="opts"><button>al</button><button>alla</button><button>a</button></div><div class="fb"></div></div>
+    <div class="score"></div>
+  </section>
+
+  <section class="card" id="ex3">
+    <h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#2E2224" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v10H9l-5 4z"/></svg>3. А вам?</h2>
+    <p>Расскажите о себе в 2–3 фразах с <b>a</b>: где вы живёте, во сколько встаёте, куда едете в отпуск.</p>
+    <div class="chips">
+      <button>Abito a…</button><button>Mi alzo alle…</button><button>Quest’estate vado a…</button><button>Vado al lavoro a piedi.</button>
+    </div>
+    <textarea id="mine" placeholder="Abito a… Mi alzo alle…"></textarea>
+    <div class="row"><button class="btn" id="copy">Скопировать</button></div>
+    <div class="done" id="copied">Скопировано! Вставьте ответ в комментарии под постом — мы проверим ✍️</div>
+  </section>
+
+  <div class="next"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#7A1E2B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><div>Было: <a href="di.html" style="color:var(--bordo)"><b>di</b></a> · <a href="da.html" style="color:var(--bordo)"><b>da</b></a> · завтра: <b>in</b> — <i>in Italia, in banca, in treno</i></div></div>
+  <section class="cta">
+    <h2>Приходите к нам на занятия</h2>
+    <p>Напишите, чтобы узнать больше: расскажите о своём уровне и задачах — мы предложим, с чего начать.</p>
+    <div class="contacts">
+      <a href="https://wa.me/393446648085?text=Ciao%2C%20%D0%9D%D0%B0%D0%B4%D0%B5%D0%B6%D0%B4%D0%B0%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%20%D0%BE%20%D0%B7%D0%B0%D0%BD%D1%8F%D1%82%D0%B8%D1%8F%D1%85%20%D0%B8%D1%82%D0%B0%D0%BB%D1%8C%D1%8F%D0%BD%D1%81%D0%BA%D0%B8%D0%BC." target="_blank" rel="noopener">WhatsApp</a>
+      <a href="https://t.me/n_pavluchenko" target="_blank" rel="noopener">Telegram</a>
+      <a href="https://instagram.com/ip_italiano" target="_blank" rel="noopener">Instagram</a>
+    </div>
+    <a class="more" href="./">← Ещё упражнения</a>
+  </section>
+
+  <footer><b>Italiano passo passo</b>итальянский язык онлайн · @ip_italiano</footer>
+</main>
+<script>
+/* схема: карточки раскрываются по нажатию */
+document.querySelectorAll('.tile').forEach(t=>t.addEventListener('click',()=>t.classList.toggle('open')));
+
+/* упражнения */
+const hints={
+  ex1:'Подумайте: это город? человек, которому что-то дают или пишут? время по часам? способ?',
+  ex2:'Город — a, страна — in, к человеку — da. Артикль: il → al, la → alla, le → alle.'
+};
+document.querySelectorAll('.card .qq').forEach(q=>{
+  const btns=[...q.querySelectorAll('.opts button')], fb=q.querySelector('.fb'), a=+q.dataset.a, gap=q.querySelector('.gap'), id=q.closest('.card').id;
+  btns.forEach((b,i)=>b.addEventListener('click',()=>{
+    if(q.dataset.done) return;
+    if(i===a){
+      b.classList.add('ok'); btns.forEach(x=>x.disabled=true); q.dataset.done=q.dataset.tries?'2':'1';
+      fb.className='fb ok'; fb.textContent='Giusto! 👍'; if(gap) gap.textContent=b.textContent;
+    }else{
+      b.classList.add('bad'); b.disabled=true; q.dataset.tries='1';
+      fb.className='fb bad'; fb.textContent=hints[id];
+    }
+    const card=q.closest('.card'), qs=[...card.querySelectorAll('.qq')];
+    if(qs.every(x=>x.dataset.done)){
+      const first=qs.filter(x=>x.dataset.done==='1').length;
+      card.querySelector('.score').textContent=`С первой попытки: ${first} из ${qs.length}`;
+    }
+  }));
+});
+const ta=document.getElementById('mine');
+document.querySelectorAll('.chips button').forEach(c=>c.addEventListener('click',()=>{
+  ta.value=(ta.value&&!ta.value.endsWith(' ')&&!ta.value.endsWith('\n')?ta.value+' ':ta.value)+c.textContent.replace('…',' ');
+  ta.focus();
+}));
+document.getElementById('copy').addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(ta.value)}catch(e){ta.select();document.execCommand('copy')}
+  document.getElementById('copied').style.display='block';
+});
+</script>
+</body>
+</html>
