@@ -197,6 +197,39 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;
 footer .logo{color:#fff;font-size:18px}
 footer .m{font-family:var(--serif);font-style:italic;color:#f6dccd}
 
+
+/* ---------- INDICE / MENU ---------- */
+.toc{padding:80px 0 20px}
+.toc-grid{display:grid;grid-template-columns:1fr;gap:12px}
+.toc-card{display:grid;grid-template-columns:48px 1fr 22px;align-items:center;gap:16px;padding:16px 18px;background:#fff;border:1px solid var(--line);border-radius:18px;transition:.25s}
+.toc-card:hover{border-color:var(--wine);transform:translateY(-2px);box-shadow:0 14px 30px rgba(90,20,35,.08)}
+.toc-ic{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--wine)}
+.toc-ic svg{width:23px;height:23px}
+.toc-t small{display:block;font-family:var(--serif);font-style:italic;font-size:14.5px;color:var(--terra)}
+.toc-t small .n{color:var(--gold);margin-right:4px}
+.toc-t b{display:block;font-weight:500;font-size:18.5px;color:var(--ink);line-height:1.25}
+.toc-t>span{display:block;font-size:14.5px;color:var(--muted);line-height:1.35;margin-top:2px}
+.toc-arr{color:var(--wine);font-size:19px;transition:.25s}
+.toc-card:hover .toc-arr{transform:translateX(4px)}
+.top-r{display:flex;align-items:center;gap:10px}
+.menu-btn{width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.7);background:transparent;display:grid;place-content:center;gap:4px;cursor:pointer;transition:.3s}
+.menu-btn span{display:block;width:17px;height:1.5px;background:#fff;transition:.3s}
+.top.solid .menu-btn,.top.open .menu-btn{border-color:var(--wine)}
+.top.solid .menu-btn span,.top.open .menu-btn span{background:var(--wine)}
+.top.open{background:rgba(251,248,243,.98);box-shadow:0 1px 0 var(--line)}
+.top.open .logo{color:var(--wine)}.top.open .top-cta{border-color:var(--wine);color:var(--wine)}
+.top.open .menu-btn span:nth-child(1){transform:translateY(5.5px) rotate(45deg)}
+.top.open .menu-btn span:nth-child(2){opacity:0}
+.top.open .menu-btn span:nth-child(3){transform:translateY(-5.5px) rotate(-45deg)}
+.menu{display:none;background:rgba(251,248,243,.98);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);max-height:calc(100svh - 66px);overflow:auto}
+.top.open .menu{display:block}
+.top .menu .wrap{display:grid;height:auto;align-items:stretch;justify-content:stretch;padding-top:6px;padding-bottom:18px}
+.menu-h{font-size:12.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--terra);font-weight:500;padding:6px 0 8px}
+.menu a{padding:12px 0;border-top:1px solid var(--line);font-size:17px;color:var(--ink)}
+.menu a:hover{color:var(--wine)}
+@media(min-width:760px){.toc{padding:110px 0 30px}.toc-grid{grid-template-columns:1fr 1fr 1fr}.top .menu .wrap{grid-template-columns:1fr 1fr 1fr;column-gap:30px}.menu-h{grid-column:1/-1}}
+@media(max-width:400px){.menu-btn{width:38px;height:38px}}
+
 /* reveal */
 .rv{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s ease}
 .rv.in{opacity:1;transform:none}
@@ -228,8 +261,12 @@ footer .m{font-family:var(--serif);font-style:italic;color:#f6dccd}
 <header class="top" id="top">
   <div class="wrap">
     <a href="#" class="logo"><svg><use href="#ipl"/></svg>Italiano passo passo</a>
-    <a href="#contact" class="top-cta">Записаться</a>
+    <div class="top-r">
+      <button class="menu-btn" id="menuBtn" aria-label="Содержание" aria-expanded="false"><span></span><span></span><span></span></button>
+      <a href="#contact" class="top-cta">Записаться</a>
+    </div>
   </div>
+  <nav class="menu" id="menu"><div class="wrap"><div class="menu-h">Содержание</div><a href="#missione">Миссия и принципы</a><a href="#come">Как проходят занятия</a><a href="#author">Об авторе</a><a href="#sicilia">Где мы живём</a><a href="#prices">Занятия и стоимость</a><a href="#faq">Частые вопросы</a><a href="https://italiano-passo-passo.github.io/esercizi/">Интерактивные упражнения</a><a href="https://italiano-passo-passo.github.io/lezioni/start-guide.html">Гид «Первые 4 недели»</a><a href="#contact">Связаться с нами</a></div></nav>
 </header>
 
 <!-- ============ HERO ============ -->
@@ -247,6 +284,28 @@ footer .m{font-family:var(--serif);font-style:italic;color:#f6dccd}
       <span class="pin"><span class="dot"></span>ITALIA · SICILIA</span>
       <span class="coords">37°30′ N&nbsp;&nbsp;15°05′ E</span>
       <span class="sep"></span><span>Индивидуально и в паре</span>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============ INDICE ============ -->
+<section class="toc" id="indice">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="eyebrow">Indice</div>
+      <h2>Что есть на сайте</h2>
+    </div>
+    <div class="toc-grid rv">
+      <a class="toc-card" href="#missione"><span class="toc-ic"><svg viewBox="0 0 24 24" class="ic-line"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg></span><span class="toc-t"><small><span class="n">I</span> La missione</small><b>Миссия и принципы</b><span>Как мы смотрим на изучение языка</span></span><span class="toc-arr">→</span></a>
+      <a class="toc-card" href="#come"><span class="toc-ic"><svg viewBox="0 0 24 24" class="ic-line"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span><span class="toc-t"><small><span class="n">II</span> Come funziona</small><b>Как проходят занятия</b><span>Онлайн, интерактивно, всё в одном месте</span></span><span class="toc-arr">→</span></a>
+      <a class="toc-card" href="#author"><span class="toc-ic"><svg viewBox="0 0 24 24" class="ic-line"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></span><span class="toc-t"><small><span class="n">III</span> L'autrice</small><b>Об авторе</b><span>Кто ведёт занятия и почему так</span></span><span class="toc-arr">→</span></a>
+      <a class="toc-card" href="#sicilia"><span class="toc-ic"><svg viewBox="0 0 24 24" class="ic-line"><path d="M12 21s-6-5.6-6-11a6 6 0 0 1 12 0c0 5.4-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg></span><span class="toc-t"><small><span class="n">IV</span> La nostra Sicilia</small><b>Где мы живём</b><span>Язык улиц, рынков и разговоров</span></span><span class="toc-arr">→</span></a>
+      <a class="toc-card" href="#prices"><span class="toc-ic"><svg viewBox="0 0 24 24" class="ic-line"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg></span><span class="toc-t"><small><span class="n">V</span> Prezzi</small><b>Занятия и стоимость</b><span>Форматы и цены</span></span><span class="toc-arr">→</span></a>
+      <a class="toc-card" href="#faq"><span class="toc-ic"><svg viewBox="0 0 24 24" class="ic-line"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"/></svg></span><span class="toc-t"><small><span class="n">VI</span> Domande</small><b>Частые вопросы</b><span>Ответы до того, как вы спросите</span></span><span class="toc-arr">→</span></a>
+      <a class="toc-card" href="https://italiano-passo-passo.github.io/esercizi/"><span class="toc-ic"><svg viewBox="0 0 24 24" class="ic-line"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="m13 7 4 4"/></svg></span><span class="toc-t"><small><span class="n">VII</span> Esercizi</small><b>Интерактивные упражнения</b><span>Схемы и практика с проверкой ответов</span></span><span class="toc-arr">→</span></a>
+      <a class="toc-card" href="https://italiano-passo-passo.github.io/lezioni/start-guide.html"><span class="toc-ic"><svg viewBox="0 0 24 24" class="ic-line"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M19 19v2H6"/></svg></span><span class="toc-t"><small><span class="n">VIII</span> Guida</small><b>Гид «Первые 4 недели»</b><span>Как начать итальянский с нуля</span></span><span class="toc-arr">→</span></a>
+      <a class="toc-card" href="#contact"><span class="toc-ic"><svg viewBox="0 0 24 24" class="ic-line"><path d="M4 5h16v10H9l-5 4z"/></svg></span><span class="toc-t"><small><span class="n">IX</span> Contatti</small><b>Связаться с нами</b><span>WhatsApp, Telegram, Instagram</span></span><span class="toc-arr">→</span></a>
     </div>
   </div>
 </section>
@@ -341,7 +400,7 @@ footer .m{font-family:var(--serif);font-style:italic;color:#f6dccd}
 </section>
 
 <!-- ============ SICILIA ============ -->
-<section class="sicilia">
+<section class="sicilia" id="sicilia">
   <div class="wrap sec-head rv">
     <div class="eyebrow">Dove viviamo</div>
     <div class="big">La nostra Sicilia</div>
@@ -482,6 +541,9 @@ footer .m{font-family:var(--serif);font-style:italic;color:#f6dccd}
   var top=document.getElementById('top');
   function onScroll(){top.classList.toggle('solid',window.scrollY>window.innerHeight*0.6)}
   window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+  var mb=document.getElementById('menuBtn');
+  mb.addEventListener('click',function(){var o=top.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
+  document.querySelectorAll('#menu a').forEach(function(a){a.addEventListener('click',function(){top.classList.remove('open');mb.setAttribute('aria-expanded',false)})});
   var els=document.querySelectorAll('.rv');
   if('IntersectionObserver' in window){
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1});
