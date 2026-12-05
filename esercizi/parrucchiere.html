@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dal parrucchiere · Italiano passo passo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--bordo:#7A1E2B;--ink:#2E2224;--grey:#7a6a66;--line:#eadfd6;--ok:#2f7d4f;--bad:#b3261e;--soft:#fbf7f3}
+  *{box-sizing:border-box}
+  body{margin:0;background:#fff;color:var(--ink);font:17px/1.45 "Source Sans 3",system-ui,sans-serif}
+  .tri{position:fixed;left:0;top:0;bottom:0;width:8px;background:linear-gradient(#009246 0 33.3%,#f4f5f0 33.3% 66.6%,#ce2b37 66.6%)}
+  .flag{position:absolute;right:14px;top:12px;text-align:center;font:600 12px "Source Sans 3",sans-serif;color:var(--grey)}
+  .flag i{display:block;width:34px;height:22px;margin:0 auto 3px;border-radius:3px;background:linear-gradient(90deg,#009246 0 33.3%,#f4f5f0 33.3% 66.6%,#ce2b37 66.6%);box-shadow:0 0 0 1px #ddd}
+  main{max-width:640px;margin:0 auto;padding:22px 20px 60px 26px}
+  .brand{font:600 13px "Source Sans 3";letter-spacing:.08em;text-transform:uppercase;color:var(--bordo)}
+  h1{font:italic 700 40px/1.1 "Playfair Display",serif;color:var(--bordo);margin:6px 0 4px}
+  h2{font:italic 700 26px/1.2 "Playfair Display",serif;color:var(--bordo);margin:0 0 4px}
+  .sub{color:var(--grey);margin:0 0 18px}
+  .card{background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:18px;margin:16px 0}
+  .ico{display:inline-block;width:28px;height:28px;vertical-align:-6px;margin-right:6px}
+  .hl{color:var(--bordo);font-weight:700}
+  .tr{color:var(--grey);font-size:15px}
+  /* схема */
+  .hub{width:96px;height:96px;margin:6px auto 14px;border-radius:50%;background:var(--bordo);color:#fff;display:flex;align-items:center;justify-content:center;font:italic 700 46px "Playfair Display",serif;box-shadow:0 0 0 8px #f3e3df}
+  .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .tile{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px;cursor:pointer;text-align:left;font:inherit;color:inherit;min-height:84px;transition:box-shadow .2s}
+  .tile:hover{box-shadow:0 4px 14px rgba(122,30,43,.12)}
+  .tile b{display:flex;align-items:center;gap:6px;font:italic 700 19px/1.15 "Playfair Display",serif;color:var(--bordo)}
+  .tile b svg{flex:0 0 22px;width:22px;height:22px}
+  .tile small{display:block;color:var(--grey);font-size:13px;margin-top:4px}
+  .tile .ex{display:none;margin-top:6px;font:italic 700 16px "Playfair Display",serif;color:var(--ink)}
+  .tile .ex span{display:block;font:400 13px "Source Sans 3";color:var(--grey)}
+  .tile.open{border-color:var(--bordo)}
+  .tile.open .ex{display:block}
+  .hint{text-align:center;color:var(--grey);font-size:13px;margin:10px 0 0}
+  @media (max-width:520px){.tiles{grid-template-columns:repeat(2,1fr)}}
+  .rule{background:#fff;border-left:4px solid var(--bordo);border-radius:0 12px 12px 0;padding:10px 12px;margin:8px 0}
+  .rule i{font-family:"Playfair Display",serif;font-weight:700}
+  .art{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+  .art div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px;text-align:center}
+  .art .f{display:block;font:italic 700 22px "Playfair Display",serif;color:var(--bordo)}
+  .art .s{font-size:13px;color:var(--grey)}
+  .art .e{display:block;font:italic 700 14px "Playfair Display",serif;color:var(--ink);margin-top:2px}
+  @media (max-width:520px){.art{grid-template-columns:repeat(2,1fr)}}
+  /* упражнения */
+  .q{padding:12px 0;border-top:1px solid var(--line)}
+  .q:first-of-type{border-top:0}
+  .q .s{font:italic 700 21px "Playfair Display",serif;color:var(--ink)}
+  .opts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+  .opts button{font:italic 700 18px "Playfair Display",serif;color:var(--bordo);background:#fff;border:2px solid var(--bordo);border-radius:999px;padding:7px 18px;cursor:pointer;min-height:44px}
+  .opts.lab button{font:600 16px "Source Sans 3"}
+  .opts button.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+  .opts button.bad{background:#fff;border-color:var(--bad);color:var(--bad);text-decoration:line-through}
+  .opts button:disabled{cursor:default}
+  .fb{font-size:15px;margin-top:6px;min-height:1em}
+  .fb.ok{color:var(--ok)} .fb.bad{color:var(--bad)}
+  .gap{display:inline-block;min-width:70px;border-bottom:2px solid var(--bordo);text-align:center;color:var(--bordo)}
+  .score{font:700 18px "Source Sans 3";color:var(--bordo);text-align:right;margin-top:8px}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+  .chips button{font:600 15px "Source Sans 3";background:#fff;border:1px solid var(--bordo);color:var(--bordo);border-radius:999px;padding:6px 12px;cursor:pointer}
+  textarea{width:100%;min-height:110px;border:1px solid var(--line);border-radius:12px;padding:12px;font:18px "Source Sans 3";resize:vertical}
+  .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+  .btn{font:700 16px "Source Sans 3";background:var(--bordo);color:#fff;border:0;border-radius:12px;padding:12px 18px;cursor:pointer;min-height:44px}
+  .done{display:none;margin-top:8px;color:var(--ok);font-weight:600}
+  .back{display:inline-block;font:600 15px "Source Sans 3";color:var(--bordo);text-decoration:none;margin-bottom:10px}
+  .week{text-align:center;color:var(--grey);font-size:15px;margin:18px 0 0}
+  .week b{color:var(--bordo)}
+  .cta{background:var(--bordo);color:#fff;border-radius:18px;padding:20px;margin:22px 0 0;text-align:center}
+  .cta h2{color:#fff;margin-bottom:6px}
+  .cta p{margin:0 0 14px;color:#f6e9e6}
+  .cta a{display:inline-block;background:#fff;color:var(--bordo);font:700 17px "Source Sans 3";text-decoration:none;border-radius:12px;padding:12px 20px;margin:4px}
+  .cta .contacts{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+  .cta .contacts a{flex:1 1 120px;margin:0}
+  .cta .more{display:block;margin-top:12px;color:#fff;font:600 15px "Source Sans 3";text-decoration:underline;text-underline-offset:3px;background:none;padding:0}
+  footer{margin-top:28px;text-align:center;color:var(--grey);font-size:15px}
+  footer b{font:italic 700 22px "Playfair Display",serif;color:var(--bordo);display:block}
+  @media (max-width:420px){h1{font-size:34px} main{padding:18px 14px 50px 22px}}
+  .vocab{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+  .v{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+  .v .it{font:italic 700 18px/1.15 "Playfair Display",serif;color:var(--bordo)}
+  .v .ru{font-size:15px;color:var(--grey)}
+  .v .pl{flex:0 0 38px;height:38px;border-radius:50%;border:1.5px solid var(--bordo);background:#fff;color:var(--bordo);font-size:15px;cursor:pointer;display:none}
+  .v.has-audio .pl{display:block}
+  @media (max-width:520px){.vocab{grid-template-columns:1fr}}
+  .q .s.r{font:600 19px/1.35 "Source Sans 3",sans-serif}
+</style>
+</head>
+<body>
+<div class="tri"></div>
+<div class="flag"><i></i>Italiano A1</div>
+<main>
+  <a class="back" href="./">← Все упражнения</a>
+  <div class="brand">Italiano passo passo · жизнь в Италии</div>
+  <h1>Dal parrucchiere</h1>
+  <p class="sub">Что сказать мастеру в итальянском салоне: секутся кончики, отросли корни, мытьё и укладка.</p>
+
+  <section class="card">
+    <h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#2E2224" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg>Фразы для салона</h2>
+    <p>Секутся кончики, отросли корни — а вы в Италии. Эти фразы понадобятся в первый же поход к мастеру.</p>
+    <div class="vocab">
+      <div class="v" data-audio="audio/parrucchiere/ho-le-doppie-punte.mp3"><button class="pl" aria-label="Слушать">▶</button><div><div class="it">Ho le doppie punte</div><div class="ru">у меня секутся кончики</div></div></div>
+      <div class="v" data-audio="audio/parrucchiere/solo-una-spuntatina.mp3"><button class="pl" aria-label="Слушать">▶</button><div><div class="it">Solo una spuntatina</div><div class="ru">только подровнять кончики</div></div></div>
+      <div class="v" data-audio="audio/parrucchiere/ho-la-ricrescita.mp3"><button class="pl" aria-label="Слушать">▶</button><div><div class="it">Ho la ricrescita</div><div class="ru">у меня отросли корни</div></div></div>
+      <div class="v" data-audio="audio/parrucchiere/vorrei-fare-la-tinta.mp3"><button class="pl" aria-label="Слушать">▶</button><div><div class="it">Vorrei fare la tinta</div><div class="ru">хочу покраситься</div></div></div>
+      <div class="v" data-audio="audio/parrucchiere/lo-shampoo.mp3"><button class="pl" aria-label="Слушать">▶</button><div><div class="it">Lo shampoo</div><div class="ru">мытьё головы</div></div></div>
+      <div class="v" data-audio="audio/parrucchiere/la-piega.mp3"><button class="pl" aria-label="Слушать">▶</button><div><div class="it">La piega</div><div class="ru">укладка</div></div></div>
+      <div class="v" data-audio="audio/parrucchiere/il-taglio.mp3"><button class="pl" aria-label="Слушать">▶</button><div><div class="it">Il taglio</div><div class="ru">стрижка</div></div></div>
+      <div class="v" data-audio="audio/parrucchiere/va-benissimo-cosi.mp3"><button class="pl" aria-label="Слушать">▶</button><div><div class="it">Va benissimo così!</div><div class="ru">так идеально!</div></div></div>
+    </div>
+    <div class="rule"><i>La piega</i> — буквально «складка», а в салоне это укладка феном. <i>Shampoo e piega</i> — мытьё и укладка.</div>
+    <div class="rule"><i>Vorrei…</i> — «я бы хотела…»: самое вежливое начало любой просьбы.</div>
+  </section>
+
+  <section class="card" id="ex1">
+    <h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#2E2224" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>1. Что сказать мастеру?</h2>
+    <p class="tr">Выберите фразу для ситуации.</p>
+    <div class="q" data-a="0"><div class="s r">Кончики секутся, но длину хочется сохранить.</div><div class="opts lab"><button>Solo una spuntatina.</button><button>Vorrei fare la tinta.</button><button>Va benissimo così!</button></div><div class="fb"></div></div>
+    <div class="q" data-a="1"><div class="s r">Корни отросли на два сантиметра.</div><div class="opts lab"><button>Lo shampoo, per favore.</button><button>Ho la ricrescita.</button><button>Il taglio.</button></div><div class="fb"></div></div>
+    <div class="q" data-a="0"><div class="s r">Хотите только помыть голову и уложить.</div><div class="opts lab"><button>Shampoo e piega.</button><button>Taglio e tinta.</button><button>Solo una spuntatina.</button></div><div class="fb"></div></div>
+    <div class="q" data-a="1"><div class="s r">Мастер закончил, вам очень нравится.</div><div class="opts lab"><button>Ho le doppie punte.</button><button>Va benissimo così!</button><button>Vorrei fare la tinta.</button></div><div class="fb"></div></div>
+    <div class="q" data-a="0"><div class="s r">Хотите сменить цвет волос.</div><div class="opts lab"><button>Vorrei fare la tinta.</button><button>Vorrei fare la piega.</button><button>Ho la ricrescita.</button></div><div class="fb"></div></div>
+    <div class="score"></div>
+  </section>
+
+  <section class="card" id="ex2">
+    <h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#2E2224" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10M7 7l3-3M7 7l3 3"/><path d="M17 17H7m10 0-3-3m3 3-3 3"/></svg>2. Что это значит?</h2>
+    <p class="tr">Выберите перевод.</p>
+    <div class="q" data-a="1"><div class="s">La piega</div><div class="opts"><button>складка на одежде</button><button>укладка</button><button>покраска</button></div><div class="fb"></div></div>
+    <div class="q" data-a="1"><div class="s">Le doppie punte</div><div class="opts"><button>двойная порция</button><button>секущиеся кончики</button><button>две пряди</button></div><div class="fb"></div></div>
+    <div class="q" data-a="0"><div class="s">La ricrescita</div><div class="opts"><button>отросшие корни</button><button>стрижка</button><button>рост цены</button></div><div class="fb"></div></div>
+    <div class="q" data-a="0"><div class="s">Il taglio</div><div class="opts"><button>стрижка</button><button>чёлка</button><button>расчёска</button></div><div class="fb"></div></div>
+    <div class="score"></div>
+  </section>
+
+  <section class="card" id="ex3">
+    <h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#2E2224" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="m13 7 4 4"/></svg>3. А вам?</h2>
+    <p>Что вы скажете мастеру в следующий раз? Напишите 1–2 фразы.</p>
+    <div class="chips"><button>Buongiorno!</button><button>Ho le doppie punte,</button><button>Ho la ricrescita,</button><button>vorrei…</button><button>solo una spuntatina</button><button>fare la tinta</button><button>shampoo e piega</button><button>Va benissimo così!</button></div>
+    <textarea id="mine" placeholder="Buongiorno! Ho la ricrescita, vorrei fare la tinta."></textarea>
+    <div class="row"><button class="btn" id="copy">Скопировать</button></div>
+    <div class="done" id="copied">Скопировано! Вставьте ответ в комментарии под рилс — мы проверим.</div>
+  </section>
+
+  <p class="week">Слов в парикмахерской гораздо больше — подробный мини-урок скоро у нас.</p>
+
+  <section class="cta">
+    <h2>Приходите к нам на занятия</h2>
+    <p>Напишите, чтобы узнать больше: расскажите о своём уровне и задачах — мы предложим, с чего начать.</p>
+    <div class="contacts">
+      <a href="https://wa.me/393446648085?text=Ciao%2C%20%D0%9D%D0%B0%D0%B4%D0%B5%D0%B6%D0%B4%D0%B0%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%20%D0%BE%20%D0%B7%D0%B0%D0%BD%D1%8F%D1%82%D0%B8%D1%8F%D1%85%20%D0%B8%D1%82%D0%B0%D0%BB%D1%8C%D1%8F%D0%BD%D1%81%D0%BA%D0%B8%D0%BC." target="_blank" rel="noopener">WhatsApp</a>
+      <a href="https://t.me/n_pavluchenko" target="_blank" rel="noopener">Telegram</a>
+      <a href="https://instagram.com/ip_italiano" target="_blank" rel="noopener">Instagram</a>
+    </div>
+    <a class="more" href="./">← Ещё упражнения</a>
+  </section>
+
+  <footer><b>Italiano passo passo</b>итальянский язык онлайн · @ip_italiano</footer>
+</main>
+<script>
+const HINT={ex1:'Подумайте, о чём просите: длина, цвет или укладка?',ex2:'Вспомните сцены из рилс: фен — это piega.'};
+document.querySelectorAll('.card .q').forEach(q=>{
+  const btns=[...q.querySelectorAll('.opts button')], fb=q.querySelector('.fb'), a=+q.dataset.a, gap=q.querySelector('.gap');
+  btns.forEach((b,i)=>b.addEventListener('click',()=>{
+    if(q.dataset.done) return;
+    if(i===a){
+      b.classList.add('ok'); btns.forEach(x=>x.disabled=true); q.dataset.done=q.dataset.tries?'2':'1';
+      fb.className='fb ok'; fb.textContent='Giusto!'; if(gap) gap.textContent=b.textContent;
+    }else{
+      b.classList.add('bad'); b.disabled=true; q.dataset.tries='1';
+      fb.className='fb bad'; fb.textContent=HINT[q.closest('.card').id]||'Попробуйте ещё раз.';
+    }
+    const card=q.closest('.card'), qs=[...card.querySelectorAll('.q')];
+    if(qs.every(x=>x.dataset.done)){
+      const first=qs.filter(x=>x.dataset.done==='1').length;
+      card.querySelector('.score').textContent=`С первой попытки: ${first} из ${qs.length}`;
+    }
+  }));
+});
+const ta=document.getElementById('mine');
+document.querySelectorAll('.chips button').forEach(c=>c.addEventListener('click',()=>{
+  ta.value=(ta.value&&!ta.value.endsWith(' ')&&!ta.value.endsWith('\n')?ta.value+' ':ta.value)+c.textContent.replace('…',' ');
+  ta.focus();
+}));
+document.getElementById('copy').addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(ta.value)}catch(e){ta.select();document.execCommand('copy')}
+  document.getElementById('copied').style.display='block';
+});
+</script>
+<script>
+// озвучка: кнопка ▶ появляется, только если файл записи загружен (audio/parrucchiere/*.mp3)
+document.querySelectorAll('.v[data-audio]').forEach(v=>{
+  const a=new Audio(); a.preload='metadata';
+  a.addEventListener('loadedmetadata',()=>v.classList.add('has-audio'));
+  a.src=v.dataset.audio;
+  v.querySelector('.pl').addEventListener('click',()=>{a.currentTime=0;a.play()});
+});
+</script>
+</body>
+</html>
